@@ -14,7 +14,7 @@
 - **每个概念先给直觉**（类比/可视化/日常场景），公式后跟。物理术语当读者不懂，随写随用大白话解释。
 - 松弛、精确、不堆术语吓人；诚实反鸡汤（尤其量子——"意识使波函数坍缩"这类误用要专门辨析，不迎合玄学）。
 - 无元叙述：不写"这一期我们讲…""我给你画个图"，正文只留内容。
-- 篇幅：目标 ~3000–3600 中文字（基准 Day 1 约 2900），`.maxchars`=4200 是硬顶（留纵深空间，但别越写越长逼近上限）。超了 publish 弹回。
+- 篇幅：目标 ~3000–3600 中文字（基准 Day 1 约 2900），`.maxchars`=4950 是硬顶（留纵深空间，但别越写越长逼近上限）。超了 publish 弹回。2026-10-17 起新增越界（~400 字）+ 十条要点（~350 字），`.maxchars` 只为这两节从 4200 上调到 4950；正文预算不变，别借机把概念卡写长。
 
 ## 公式（硬规则）
 - **轻公式一律用自包含 HTML**（如 `.eq`/`.frac` 分数、上下标、`<var>` 斜体变量），**不引 MathJax**——渲染稳、预览不挂。
@@ -43,8 +43,40 @@
    - 【反直觉的重点 / 为什么重要】
    - `.xref`【跨学科对读】琥珀框——生物/AI/工程/哲学的**真·紧密**对读；**跨学科别停在口号，每个领域给一个具体例子**（"更多即不同"就给物理/神经/AI/社会各一例）；没有自然对应就不放此框，别硬凑
    - `.punch`【一句话精华 + 思考题】——思考题做成**可展开看答案**：`<details class="q"><summary><b>思考：</b>问题</summary><div class="qa">1–3 句参考答案</div></details>`（别把问题留白；答案给方向不灌水）。CSS 见基准页 `.punch details.q` / `.punch .qa`。
-4. `.deep` 深入思考：3–5 个 `<details>` 开放问题（答案 100–200 字，术语就地解释）
-5. `.read` 延伸阅读：**每条可点链接**（Wikipedia / arXiv / 出版社 / 3B1B / Sean Carroll）；只用铁板钉钉的经典，宁缺勿编
+4. **`.crossx` 越界 · 跨学科的联想**（2026-10-17 起，**必写，3–5 条**；放在最后一张概念卡之后、「深入思考」之前，十条要点之前）：文末越界框把全篇收拢成 3–5 条，**不与卡内 `.xref` 跨学科对读重复**——`.xref` 是贴着单个概念的对读，越界是站到全篇之外的远联想，已在 `.xref` 写过的领域/例子不再出现。每条写本期某个物理想法和另一个领域的什么东西是**同一个结构**，像在哪、不像在哪。**每条约 60–90 字（一两句）**，只有展开的那 1 条可到约 120 字。领域优先挑读者的深度兴趣：意识、佛学、神经科学、东西方哲学、心理学、生物进化、复杂性科学、分布式系统；旁支领导力、投资、商业（量子力学是本站本行，**别挂回物理自己**）。具体研究、人物、年份必须真实准确，拿不准就换一条；正文里点名讲过的东西留在正文，我们联想到的才进越界。量子相关照样守反鸡汤（不写「意识使波函数坍缩」式联想）。英文页标题 `Crossovers`。
+   ```html
+   <div class="cx">
+   <h2>越界 · 跨学科的联想</h2>
+   <div class="crossx"><ul>
+   <li><b>学科 · 概念/人物</b>：…</li>
+   </ul></div>
+   </div>
+   ```
+5. **`.takeaways` 十条要点**（2026-10-17 起，**必写，正好 10 条**；放在越界之后、「深入思考」之前）：读者拿它直接记笔记。每条一句完整的话，约 20–45 字，**单独抄出去也能看懂**：写出概念名和定律名，不用「它」「这个效应」这类要靠上下文的代词。覆盖各卡最值得记的直觉、机制和反直觉点，可含越界里的一两条；顺序跟正文走。**只总结正文已经写过的东西**，不加新信息、不放引语、不放公式。人名不必每条都当主语开头：全组里主角（如爱因斯坦、玻尔兹曼）的名字出现两三次就够，其余各条直接写观点、机制或事实（写「熵增给出了时间的方向」，不写「玻尔兹曼认为熵增给出了时间的方向」）。英文页标题 `Ten takeaways`。
+   ```html
+   <div class="tk">
+   <h2>十条要点</h2>
+   <ol class="takeaways">
+   <li>…</li>
+   </ol>
+   </div>
+   ```
+   CSS（基准页 `<style>` 里没有这段，拷完基准页样式后**把它追加进去**；越界沿用本站「跨学科 = 琥珀」，要点用电蓝）：
+   ```css
+   /* crossovers & takeaways (2026-10-17) */
+   .cx,.tk{margin-top:42px}
+   .cx>h2,.tk>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+   .crossx{border:1px solid rgba(240,173,90,.32); border-radius:12px; padding:4px 22px; background:rgba(240,173,90,.05)}
+   .crossx ul{list-style:none; margin:0; padding:0}
+   .crossx li{margin:14px 0; font-size:.95rem; color:#c3cbe0}
+   .crossx b{color:var(--amber)}
+   .takeaways{counter-reset:tk; list-style:none; margin:0; padding:0; border:1px solid rgba(91,155,255,.3); border-radius:12px; background:rgba(91,155,255,.04)}
+   .takeaways li{counter-increment:tk; position:relative; margin:0; padding:11px 18px 11px 52px; border-top:1px solid rgba(91,155,255,.12); font-size:.95rem; line-height:1.75}
+   .takeaways li:first-child{border-top:none}
+   .takeaways li::before{content:counter(tk,decimal-leading-zero); position:absolute; left:18px; top:12px; font-family:"SF Mono",Menlo,monospace; font-size:.78rem; color:var(--blue)}
+   ```
+6. `.deep` 深入思考：3–5 个 `<details>` 开放问题（答案 100–200 字，术语就地解释）
+7. `.read` 延伸阅读：**每条可点链接**（Wikipedia / arXiv / 出版社 / 3B1B / Sean Carroll）；只用铁板钉钉的经典，宁缺勿编
 
 ## 双语双页
 - 中文 `{slug}-day{N}.html`（`<html lang="zh-CN">`）+ 英文 `.en.html`（`<html lang="en">`）。
@@ -57,4 +89,4 @@
 - `./publish.sh` → PushNotification：`⚛️ 今日物理：[主题]。<URL>`
 
 ## 自检
-真实不编造、引用先验证；直觉真的先于公式；每个符号都解释了、易混字符标明了；图是 SVG 且清晰准确（箭头/连线渲染后都在）；跨学科框"有真才写"且每领域给了具体例子；跨期引用只用主题名、没写编号/位置词；没裸提兄弟站名；英文页 SVG 标签已英译；中文地道无翻译腔；反鸡汤（量子诚实）；没假设 BigCat 年龄/性别/背景。
+真实不编造、引用先验证；直觉真的先于公式；每个符号都解释了、易混字符标明了；图是 SVG 且清晰准确（箭头/连线渲染后都在）；跨学科框"有真才写"且每领域给了具体例子；越界 3–5 条、不与 `.xref` 重复、人物年份属实（2026-10-17 起）；十条要点正好 10 条、只总结正文（2026-10-17 起）；跨期引用只用主题名、没写编号/位置词；没裸提兄弟站名；英文页 SVG 标签已英译；中文地道无翻译腔；反鸡汤（量子诚实）；没假设 BigCat 年龄/性别/背景。
