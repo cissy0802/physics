@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>物理：流体力学与湍流 · Day 40</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#141b2e; --panel2:#0f1626;
+    --ink:#dbe1f0; --muted:#96a0ba; --head:#f0f3fb;
+    --blue:#5b9bff; --amber:#f0ad5a; --line:#26314c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+    line-height:1.85; overflow-wrap:break-word; word-break:break-word;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:38px 22px 90px}
+  h1,h2,h3,.serif{font-family:Georgia,"Noto Serif SC",serif}
+  /* header */
+  header{border-bottom:2px solid var(--blue); padding-bottom:22px; margin-bottom:30px}
+  .kicker{font-size:.82rem; letter-spacing:.14em; color:var(--blue); font-weight:600; text-transform:uppercase}
+  h1{font-size:2rem; line-height:1.3; margin:.35em 0 .3em; color:var(--head)}
+  .meta{font-size:.86rem; color:var(--muted); margin-bottom:.9em}
+  .tagline{font-size:1.02rem; color:#c3cbe0; font-style:italic}
+  /* intro */
+  .intro{background:var(--panel2); border-left:4px solid var(--amber); padding:16px 20px; border-radius:0 8px 8px 0; margin-bottom:34px; font-size:.98rem}
+  .intro b{color:var(--head)}
+  /* cards */
+  .card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:0 10px 10px 0; padding:22px 24px; margin-bottom:26px; box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .card h2{font-size:1.32rem; margin:0 0 2px; color:var(--head)}
+  .en{font-size:.9rem; color:var(--muted); font-weight:400}
+  .pill{display:inline-block; font-size:.72rem; background:var(--panel2); color:var(--blue); border:1px solid #2b3a5e; padding:2px 10px; border-radius:20px; margin-top:8px; letter-spacing:.03em}
+  .field{margin-top:15px}
+  .field .lab{font-family:Georgia,"Noto Serif SC",serif; font-weight:700; color:var(--amber); font-size:.9rem; letter-spacing:.02em; display:block; margin-bottom:3px}
+  .xref{background:rgba(240,173,90,.07); border:1px dashed #6a5326; border-radius:8px; padding:11px 15px; font-size:.93rem}
+  .xref .lab{color:var(--amber)}
+  .xref ul{margin:9px 0 6px; padding-left:20px}
+  .xref li{margin:5px 0}
+  .punch{border-top:1px dashed var(--line); margin-top:16px; padding-top:13px}
+  .punch .one{font-weight:600; color:var(--head)}
+  .punch .q{font-size:.93rem; color:var(--muted); margin-top:5px}
+  .punch .q b{color:var(--amber); font-style:normal}
+  strong{color:var(--head)}
+  /* self-contained math (no MathJax dependency for light formulas) */
+  var{font-family:Georgia,"Noto Serif SC",serif; font-style:italic; color:#eaeefb}
+  .eq{text-align:center; font-family:Georgia,"Noto Serif SC",serif; font-size:1.35rem; color:var(--head); margin:16px 0}
+  .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .15em}
+  .frac .fnum{display:block; padding:0 7px; border-bottom:1.6px solid var(--ink); line-height:1.4}
+  .frac .fden{display:block; padding:0 7px; line-height:1.4}
+  .eq .zero{font-weight:700; color:var(--blue)}
+  .gloss{font-size:.9rem; color:#c3cbe0; background:var(--panel2); border-radius:8px; padding:10px 14px; margin:2px 0 12px}
+  .nowrap{white-space:nowrap}
+  /* figures */
+  figure{margin:16px 0 4px; text-align:center}
+  figcaption{font-size:.82rem; color:var(--muted); margin-top:7px}
+  svg{max-width:100%; height:auto}
+  /* deep think */
+  .deep{margin-top:42px}
+  .deep>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  details{background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px 18px; margin:11px 0}
+  summary{cursor:pointer; font-weight:600; color:var(--head); padding:12px 0; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ "; color:var(--blue)}
+  details[open] summary::before{content:"▾ "}
+  details .body{padding:2px 0 14px; font-size:.95rem; color:#c3cbe0; border-top:1px dashed var(--line)}
+  /* reading */
+  .read{margin-top:40px; background:var(--panel2); border-radius:10px; padding:20px 24px}
+  .read h2{font-size:1.15rem; margin:.2em 0 .5em; color:var(--head)}
+  .read ul{margin:0; padding-left:20px; font-size:.92rem; color:#c3cbe0}
+  .read li{margin:7px 0}
+  .read a{color:var(--blue)}
+  .read a:hover{color:var(--amber)}
+  .note{margin-top:30px; font-size:.8rem; color:#5b6480; text-align:center}
+  .punch details.q{margin-top:5px}
+  .punch details.q summary{cursor:pointer;list-style:none}
+  .punch details.q summary::-webkit-details-marker{display:none}
+  .punch details.q summary::before{content:"▸ ";color:var(--amber)}
+  .punch details.q[open] summary::before{content:"▾ "}
+  .punch details.q summary b{color:var(--amber);font-style:normal}
+  .punch .qa{color:#c3cbe0;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  /* crossovers & takeaways (2026-10-17) */
+  .cx,.tk{margin-top:42px}
+  .cx>h2,.tk>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  .crossx{border:1px solid rgba(240,173,90,.32); border-radius:12px; padding:4px 22px; background:rgba(240,173,90,.05)}
+  .crossx ul{list-style:none; margin:0; padding:0}
+  .crossx li{margin:14px 0; font-size:.95rem; color:#c3cbe0}
+  .crossx b{color:var(--amber)}
+  .takeaways{counter-reset:tk; list-style:none; margin:0; padding:0; border:1px solid rgba(91,155,255,.3); border-radius:12px; background:rgba(91,155,255,.04)}
+  .takeaways li{counter-increment:tk; position:relative; margin:0; padding:11px 18px 11px 52px; border-top:1px solid rgba(91,155,255,.12); font-size:.95rem; line-height:1.75}
+  .takeaways li:first-child{border-top:none}
+  .takeaways li::before{content:counter(tk,decimal-leading-zero); position:absolute; left:18px; top:12px; font-family:"SF Mono",Menlo,monospace; font-size:.78rem; color:var(--blue)}
+  sup,sub{font-size:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">物理 · Physics</div>
+<h1>流体力学与湍流</h1>
+<div class="meta">Day 40 · 2026 · Phase J 经典支柱补齐</div>
+<div class="tagline">我们能算出水星三百年后在哪，却说不准水龙头开大以后，下一秒水流会怎么翻滚。</div>
+</header>
+<div class="intro">
+流体无处不在：血在血管里流，空气托起机翼，大气和洋流决定明天的天气。描述它们的方程早在 1840 年代就写定了，<b>一个字都不用改</b>——可它到今天仍是经典物理里最难啃的骨头。难点不在不知道规律，而在<b>规律知道得清清楚楚，结局却算不出来</b>。湍流把这件事推到极致：同一条方程，慢流时温顺如丝，快流时碎成从房子大小到毫米大小、层层嵌套的漩涡。
+</div>
+
+<!-- Card 1 -->
+<div class="card">
+<h2>连续介质：把弹珠当成果冻 <span class="en">The Continuum Hypothesis</span></h2>
+<span class="pill">连续介质 · 1755 欧拉 → 2025 希尔伯特第六问题</span>
+<div class="field"><span class="lab">直觉</span>
+  一杯水其实是约 10<sup>25</sup> 个乱撞的分子。可没人用 10<sup>25</sup> 条牛顿方程算水流——我们直接说"这里的水速度多少、压强多少"，仿佛水是一块处处光滑的果冻。这能成立，是因为你眼里最小的一滴，里面仍有天文数字的分子，它们的乱撞彼此抵消，只剩下<strong>平均值</strong>在说话。</div>
+<div class="field"><span class="lab">机制</span>
+  这个"把粒子抹平"的近似何时可信，由一个比值决定，叫<strong>克努森数</strong>：
+  <div class="eq"><var>Kn</var> = <span class="frac"><span class="fnum"><var>λ</var></span><span class="fden"><var>L</var></span></span></div>
+<div class="gloss"><var>λ</var>（读作 lambda）是<strong>平均自由程</strong>：一个分子两次碰撞之间平均飞多远；海平面空气里约 70 纳米。<var>L</var> 是你关心的尺度，比如机翼的宽度。<var>Kn</var> 远小于 1 时，分子在你关心的距离内已撞了无数次，"局部平均"有意义，可以当连续介质；<var>Kn</var> 接近 1 时（稀薄高空、纳米芯片的缝隙里），果冻图像就碎了。</div>
+  从分子到果冻要过两道关：先从<strong>台球般的粒子</strong>到<strong>玻尔兹曼方程</strong>（只追踪"速度的统计分布"），再从玻尔兹曼方程到<strong>流体方程</strong>（只追踪密度、速度、压强）。1900 年希尔伯特把"让这条推导在数学上严格成立"写进了他的第六问题。2025 年，邓煜（Yu Deng）、Zaher Hani、马骁（Xiao Ma）发表论文，从硬球粒子出发，把两道关都严格走通了。</div>
+<figure>
+<svg aria-label="从分子到玻尔兹曼方程到流体方程的两步推导" role="img" viewBox="0 0 620 250">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="13.5">
+<rect x="20" y="40" width="170" height="130" rx="8" fill="#172038" stroke="#2b3a5e"/>
+<rect x="225" y="40" width="170" height="130" rx="8" fill="#172038" stroke="#2b3a5e"/>
+<rect x="430" y="40" width="170" height="130" rx="8" fill="#2a2214" stroke="#6a5326"/>
+<text x="105" y="28" fill="#8fb4ff" font-weight="700" text-anchor="middle">粒子：硬球碰撞</text>
+<text x="310" y="28" fill="#8fb4ff" font-weight="700" text-anchor="middle">玻尔兹曼方程</text>
+<text x="515" y="28" fill="#f0ad5a" font-weight="700" text-anchor="middle">流体方程</text>
+<g fill="#5b9bff"><circle cx="50" cy="70" r="6"/><circle cx="95" cy="62" r="6"/><circle cx="140" cy="80" r="6"/><circle cx="70" cy="115" r="6"/><circle cx="120" cy="125" r="6"/><circle cx="160" cy="140" r="6"/><circle cx="45" cy="150" r="6"/><circle cx="100" cy="95" r="6"/></g>
+<g stroke="#96a0ba" stroke-width="1.5"><line x1="56" y1="70" x2="72" y2="76"/><line x1="95" y1="56" x2="90" y2="45"/><line x1="146" y1="80" x2="160" y2="70"/><line x1="64" y1="115" x2="50" y2="105"/><line x1="126" y1="125" x2="140" y2="112"/><line x1="160" y1="146" x2="168" y2="158"/><line x1="51" y1="150" x2="66" y2="157"/><line x1="100" y1="101" x2="108" y2="112"/></g>
+<line x1="245" y1="150" x2="380" y2="150" stroke="#3a4a72" stroke-width="1.2"/>
+<path d="M248,149 C275,148 285,70 310,70 C335,70 345,148 372,149" fill="none" stroke="#5b9bff" stroke-width="2.2"/>
+<text x="310" y="166" fill="#96a0ba" font-size="11" text-anchor="middle">速度分布</text>
+<g fill="none" stroke="#f0ad5a" stroke-width="2"><path d="M445,75 C480,60 520,90 585,72"/><path d="M445,105 C480,90 520,120 585,102"/><path d="M445,135 C480,120 520,150 585,132"/></g>
+<text x="515" y="160" fill="#f2d9b0" font-size="11" text-anchor="middle">密度 · 速度 · 压强（场）</text>
+<line x1="192" y1="105" x2="213" y2="105" stroke="#dbe1f0" stroke-width="2"/><polygon points="223,105 211,99 211,111" fill="#dbe1f0"/>
+<line x1="397" y1="105" x2="418" y2="105" stroke="#dbe1f0" stroke-width="2"/><polygon points="428,105 416,99 416,111" fill="#dbe1f0"/>
+<text x="105" y="196" fill="#96a0ba" font-size="11.5" text-anchor="middle">追踪约 10²⁵ 个粒子</text>
+<text x="310" y="196" fill="#96a0ba" font-size="11.5" text-anchor="middle">只追踪统计</text>
+<text x="515" y="196" fill="#96a0ba" font-size="11.5" text-anchor="middle">只追踪平均量</text>
+<text x="310" y="232" fill="#dbe1f0" font-size="12.5" text-anchor="middle">希尔伯特第六问题（1900）：两步都严格证明 —— 2025 年完成</text>
+</g></svg>
+<figcaption>每一步都扔掉大量细节，只留下下一层真正需要的量。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  牛顿方程倒着放也成立，流体方程里却有<strong>黏性</strong>——会把运动变成热，一去不回。不可逆从哪冒出来？答案和「熵与时间之箭」那一期一样：来自"抹平"本身。把 10<sup>25</sup> 个粒子的信息压成几个平均数，被扔掉的细节就是不可逆的来源。2025 年的证明，严格演示了这件事怎样一步步发生。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 交通 / 计算</span>
+<ul>
+<li><strong>车流就是流体</strong>：1955 年 Lighthill 和 Whitham 把公路上的车当作连续介质，预言了"幽灵堵车"——一种向后传播的密度激波。2008 年日本团队让 22 辆车在环形跑道上匀速开，没有任何障碍，堵车照样自发出现、向后传播。</li>
+<li><strong>细节无关，所以可以造假粒子</strong>：工程上常用的"格子玻尔兹曼方法"，用一组规则极简、根本不是真分子的假粒子在网格上碰撞，平均下来照样得出正确的流体方程。连续介质只认平均行为，不认谁在底下撞。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：流体是一个成功的"忘记"——忘掉每个分子，留下它们的平均。</div>
+<details class="q"><summary><b>思考：</b>人群在演唱会散场时能不能当流体处理？什么时候不能？</summary><div class="qa">人足够多、每个人只对身边几个人反应时，可以——人群确实会出现"湍流"般的拥挤波，这是踩踏的物理前兆。但人只有几十个、或者每个人都盯着同一个出口做决策时，"局部平均"失效，就像 <var>Kn</var> 接近 1。</div></details>
+</div>
+</div>
+
+<!-- Card 2 -->
+<div class="card">
+<h2>纳维–斯托克斯方程：流体的 F = ma <span class="en">The Navier–Stokes Equations</span></h2>
+<span class="pill">流体动力学 · 1822 纳维 / 1845 斯托克斯</span>
+<div class="field"><span class="lab">直觉</span>
+  在河里圈出一小团水，跟着它走。它为什么会加速？三个原因：<strong>前后压强不等</strong>，把它往低压那边推；<strong>周围的水拖着它</strong>，快的被慢的拽住（这就是黏性，像蜂蜜和水的区别）；还有<strong>重力</strong>之类的外力。这三项之和，等于它的质量乘加速度——就是一小团水的牛顿第二定律。</div>
+<div class="field"><span class="lab">机制</span>
+  <div class="eq"><var>ρ</var> ( <span class="frac"><span class="fnum">∂<b><var>v</var></b></span><span class="fden">∂<var>t</var></span></span> + (<b><var>v</var></b>·∇)<b><var>v</var></b> ) = −∇<var>p</var> + <var>μ</var>∇²<b><var>v</var></b> + <b><var>f</var></b></div>
+<div class="gloss">左边是"质量 × 加速度"：<var>ρ</var>（读作 rho）是密度；<b><var>v</var></b> 是流速，粗体表示它有方向；∂<b><var>v</var></b>/∂<var>t</var> 是"站在原地看，这里的流速随时间怎么变"，∂ 读作"偏"，意思是只看一个量变、其他不动。<strong>(<b><var>v</var></b>·∇)<b><var>v</var></b></strong> 是关键的一项：水团被水流自己带到一个流速不同的地方，所以速度变了——<strong>流动搬运着流动自己</strong>。右边：∇ 读作 nabla，−∇<var>p</var> 是"指向压强下降最快的方向"的推力，<var>p</var> 是压强；<var>μ</var>（读作 mu）是黏度，∇²<b><var>v</var></b> 衡量"这里的流速比周围平均值差多少"，黏性就是把这个差抹平；<b><var>f</var></b> 是重力等外力。再配一条 ∇·<b><var>v</var></b> = <span class="zero">0</span>（右边是<strong>数字 0</strong>）：水几乎压不缩，流进一小块的水恰好等于流出的水。</div>
+  关键在于 (<b><var>v</var></b>·∇)<b><var>v</var></b> 是速度乘速度——<strong>非线性</strong>。线性方程里，两个解相加还是解，可以拆成简单波逐个算；非线性方程里，各部分互相喂养、互相撕扯，不能拆开。湍流就住在这一项里。</div>
+<div class="field"><span class="lab">为什么重要</span>
+  这条方程写定一百八十年，我们连一件最基本的事都没证明：在三维里，从一个光滑的初始流动出发，解会不会在有限时间内<strong>"爆掉"</strong>——某处速度变成无穷大。这是克雷数学研究所 2000 年列出的七个千禧年难题之一，悬赏一百万美元。工程师照样用它造飞机——数值算得极好；但"它永远不会失灵"这句话，没人能证明。</div>
+<div class="field xref"><span class="lab">跨学科对读 · AI</span>
+<ul>
+<li><strong>神经网络学流体</strong>：2020 年提出的"傅里叶神经算子"直接学习"初始流场 → 后来流场"的映射，解纳维–斯托克斯比传统数值方法快几个数量级。DeepMind 的 GraphCast（2023 年发表于《科学》）从近四十年的再分析数据里学大气流动，10 天天气预报在多数指标上超过了欧洲中期天气预报中心的旗舰模型。</li>
+<li><strong>但学会预测 ≠ 理解了方程</strong>：这些模型并不回答"会不会爆掉"，在训练数据没见过的极端流动里也可能出错——和人一样，它们学的是统计规律，不是证明。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：方程只有一行，难的是它会搬运自己。</div>
+<details class="q"><summary><b>思考：</b>如果去掉黏性那一项，方程会变简单还是变难？</summary><div class="qa">变难。黏性是把小尺度抹平的"刹车"；去掉它（得到欧拉方程），小漩涡没有东西阻止它无限变细，爆掉的可能更大。2022 年起已有计算机辅助证明，显示带边界的三维欧拉方程确实能在有限时间内爆掉。</div></details>
+</div>
+</div>
+
+<!-- Card 3 -->
+<div class="card">
+<h2>雷诺数：从蜂蜜到瀑布 <span class="en">The Reynolds Number</span></h2>
+<span class="pill">流动转捩 · 1883 雷诺</span>
+<div class="field"><span class="lab">直觉</span>
+  慢慢倒蜂蜜，它像一条丝带，光滑、规矩；打开水龙头开到最大，水柱发浑、乱翻。区别不在流体是什么，而在一场拔河：<strong>惯性</strong>（流动想冲下去、甩出去）对<strong>黏性</strong>（周围想把它拽齐）。惯性赢了，就乱了。</div>
+<div class="field"><span class="lab">机制</span>
+  <div class="eq"><var>Re</var> = <span class="frac"><span class="fnum"><var>ρ</var><var>v</var><var>L</var></span><span class="fden"><var>μ</var></span></span> ≈ <span class="frac"><span class="fnum">惯性</span><span class="fden">黏性</span></span></div>
+<div class="gloss"><var>ρ</var> 是密度，<var>v</var> 是流速，<var>L</var> 是物体或管道的尺寸，<var>μ</var> 是黏度。单位全部消掉，<var>Re</var> 是一个<strong>纯数</strong>。同一个 <var>Re</var>，流动的样子相同，不管是水还是空气、大还是小——所以缩小的飞机模型放进风洞，只要把 <var>Re</var> 调成一样，就能替真飞机试飞。</div>
+  1883 年雷诺在玻璃管里注入一缕染料：流速低时，染料是一条笔直的细线（<strong>层流</strong>）；流速一高，细线突然颤动、散开、充满全管（<strong>湍流</strong>）。圆管流在数学上对小扰动<strong>永远是稳定的</strong>，湍流不是从"失稳"长出来的，而是靠足够大的扰动"点燃"。2011 年的精密实验终于定下圆管的临界值约 <var>Re</var> ≈ 2040：低于它，湍流团终会衰减消失；高于它，湍流团分裂得比消失得快，蔓延开来。</div>
+<figure>
+<svg aria-label="雷诺数从细菌到远洋货轮跨越十五个数量级" role="img" viewBox="0 0 620 205">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<text x="339" y="30" fill="#f0ad5a" text-anchor="middle" font-size="11.5">圆管 ≈ 2040</text>
+<rect x="40" y="40" width="299" height="26" fill="#1b2a4a"/>
+<rect x="339" y="40" width="72" height="26" fill="#3a3220"/>
+<rect x="411" y="40" width="169" height="26" fill="#4a3018"/>
+<text x="190" y="58" fill="#bcd2ff" text-anchor="middle">层流：黏性主导</text>
+<text x="375" y="58" fill="#f2d9b0" text-anchor="middle" font-size="11">转捩</text>
+<text x="495" y="58" fill="#ffd2a0" text-anchor="middle">湍流：惯性主导</text>
+<line x1="40" y1="100" x2="580" y2="100" stroke="#3a4a72" stroke-width="1.5"/>
+<line x1="339" y1="36" x2="339" y2="106" stroke="#f0ad5a" stroke-width="2" stroke-dasharray="4 3"/>
+<g fill="#96a0ba" font-size="10.5" text-anchor="middle"><text x="40" y="88">10⁻⁵</text><text x="148" y="88">10⁻²</text><text x="256" y="88">10</text><text x="372" y="88">10⁴</text><text x="472" y="88">10⁷</text><text x="580" y="88">10¹⁰</text></g>
+<g stroke="#5b9bff" stroke-width="1.2"><line x1="76" y1="100" x2="76" y2="128"/><line x1="148" y1="100" x2="148" y2="150"/><line x1="436" y1="100" x2="436" y2="128"/><line x1="490" y1="100" x2="490" y2="150"/><line x1="544" y1="100" x2="544" y2="128"/></g>
+<g fill="#5b9bff"><circle cx="76" cy="100" r="4"/><circle cx="148" cy="100" r="4"/><circle cx="436" cy="100" r="4"/><circle cx="490" cy="100" r="4"/><circle cx="544" cy="100" r="4"/></g>
+<g fill="#dbe1f0"><text x="76" y="143" text-anchor="middle">细菌 ~10⁻⁴</text><text x="148" y="165" text-anchor="middle">精子 ~10⁻²</text><text x="436" y="143" text-anchor="middle">游泳的人 ~10⁶</text><text x="500" y="165" text-anchor="end">客机机翼 ~10⁷–10⁸</text><text x="544" y="143" text-anchor="middle">货轮 ~10⁹</text></g>
+<text x="310" y="196" fill="#96a0ba" font-size="11" text-anchor="middle">雷诺数 Re（对数刻度，每格一千倍）</text>
+</g></svg>
+<figcaption>同一条方程，十五个数量级。细菌活在蜂蜜般的世界，货轮活在湍流里。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  湍流有时是好事。高尔夫球的小坑故意让贴着球面的那层空气提早变成湍流，湍流更"黏"在球面上、更晚脱离，球后方的低压尾迹变窄，阻力反而下降，同样的挥杆能飞得更远。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 生物 / 流行病</span>
+<ul>
+<li><strong>细菌没有惯性</strong>：Purcell 1977 年的演讲《低雷诺数下的生命》算过，细菌停止划水后滑行的距离不到一个原子直径。在那里像扇贝那样"慢慢张开、猛地合上"毫无用处——往返对称的动作，净位移为零（"扇贝定理"）。所以细菌用螺旋鞭毛一直旋转。</li>
+<li><strong>湍流像传染病</strong>：2011 年那个 2040 的来历，就是湍流团"传染"（分裂）与"痊愈"（衰减）的竞赛，像基本再生数跨过 1 的那一刻；之后在平面剪切流里的实验发现，这类转变属于"有向渗流"普适类，和传染病模型里的爆发阈值是同一类数学。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：决定流动长什么样的，不是流体本身，而是惯性和黏性的比值。</div>
+<details class="q"><summary><b>思考：</b>为什么风洞有时要把空气冷到零下一百多度，或者加压？</summary><div class="qa">为了把 <var>Re</var> 调到和真飞机一样。模型小、<var>L</var> 小，只能提高密度 <var>ρ</var> 或降低黏度 <var>μ</var>——冷却和加压都能做到。美国 NASA 的国家跨声速设施就用低温氮气做这件事。</div></details>
+</div>
+</div>
+
+<!-- Card 4 -->
+<div class="card">
+<h2>能量级联与 −5/3 <span class="en">The Energy Cascade and Kolmogorov's −5/3</span></h2>
+<span class="pill">湍流 · 1922 理查森 / 1941 科尔莫戈罗夫</span>
+<div class="field"><span class="lab">直觉</span>
+  搅一下咖啡：勺子造出一个大涡，大涡变形、撕裂成几个小涡，小涡再碎成更小的，直到小到黏性能把它们磨成热。能量像瀑布一样<strong>从大尺度一级级流向小尺度</strong>，自己从不在中间停留。理查森 1922 年写成了打油诗："大涡套小涡，靠着速度喂养；小涡套更小的，一路到黏性收场。"</div>
+<div class="field"><span class="lab">机制</span>
+  1941 年科尔莫戈罗夫的推理几乎只用了量纲分析：在中间那段既远离"搅拌"、又远离"磨成热"的尺度上，湍流<strong>忘了</strong>大涡是怎么搅出来的，只记得一件事——能量往下流的速率 <var>ε</var>。只用 <var>ε</var> 和尺度凑出能量的单位，答案只能是
+  <div class="eq"><var>E</var>(<var>k</var>) ≈ <var>C</var> <var>ε</var><sup>2/3</sup> <var>k</var><sup>−5/3</sup></div>
+<div class="gloss"><var>k</var> 是<strong>波数</strong>，约等于"1 ÷ 涡的大小"，<var>k</var> 越大，涡越小；<var>E</var>(<var>k</var>) 是大小为 1/<var>k</var> 的涡里装了多少能量；<var>ε</var>（读作 epsilon）是每秒每千克流体耗散的能量；<var>C</var> 是一个由实验测得的常数，约为 1.5。−5/3 的意思是：涡的大小缩为十分之一，能量就降到约 1/46。</div>
+  级联最终停在<strong>科尔莫戈罗夫尺度</strong> <var>η</var> = (<var>ν</var><sup>3</sup>/<var>ε</var>)<sup>1/4</sup>（<var>η</var> 读作 eta，<var>ν</var> 读作 nu，是黏度除以密度）。大气里 <var>η</var> 约为一毫米上下，而最大的涡有几公里。</div>
+<figure>
+<svg aria-label="湍流能谱：能量注入、斜率负三分之五的惯性区、耗散区" role="img" viewBox="0 0 620 320">
+<defs><marker id="ar4" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,4.5 L0,9 Z" fill="#f0ad5a"/></marker></defs>
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<line x1="70" y1="285" x2="590" y2="285" stroke="#96a0ba" stroke-width="1.5"/><polygon points="600,285 588,279 588,291" fill="#96a0ba"/>
+<line x1="70" y1="285" x2="70" y2="40" stroke="#96a0ba" stroke-width="1.5"/><polygon points="70,30 64,42 76,42" fill="#96a0ba"/>
+<text x="80" y="36" fill="#96a0ba" font-size="11.5">能量 E(k)（对数）</text>
+<text x="590" y="306" fill="#96a0ba" font-size="11.5" text-anchor="end">波数 k（对数）→ 涡越来越小</text>
+<rect x="175" y="60" width="265" height="225" fill="#5b9bff" fill-opacity=".06"/>
+<path d="M85,200 C115,150 140,118 175,112 L440,232 C480,250 510,268 540,282" fill="none" stroke="#5b9bff" stroke-width="2.6"/>
+<line x1="175" y1="112" x2="440" y2="232" stroke="#f0ad5a" stroke-width="1" stroke-dasharray="5 4" transform="translate(0,-16)"/>
+<text x="290" y="132" fill="#f0ad5a" font-weight="700" text-anchor="middle">斜率 −5/3</text>
+<text x="122" y="250" fill="#dbe1f0" text-anchor="middle">能量注入</text>
+<text x="122" y="266" fill="#96a0ba" font-size="11" text-anchor="middle">（勺子 · 大涡）</text>
+<text x="307" y="268" fill="#dbe1f0" text-anchor="middle">惯性区：只记得 ε</text>
+<text x="530" y="200" fill="#dbe1f0" text-anchor="middle">耗散区</text>
+<text x="530" y="216" fill="#96a0ba" font-size="11" text-anchor="middle">（尺度 η · 变成热）</text>
+<line x1="185" y1="80" x2="470" y2="80" stroke="#f0ad5a" stroke-width="2" marker-end="url(#ar4)"/>
+<g fill="none" stroke="#8fb4ff" stroke-width="1.5"><circle cx="200" cy="58" r="12"/><circle cx="290" cy="62" r="8"/><circle cx="370" cy="65" r="5"/><circle cx="440" cy="67" r="3"/></g>
+<text x="330" y="100" fill="#f0ad5a" font-size="11.5" text-anchor="middle">能量从大涡一级级传给小涡</text>
+</g></svg>
+<figcaption>示意图。中间那段直线的斜率与流体种类、搅法无关——普适。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  −5/3 对河流、风洞、大气、星际气体都成立。1962 年在加拿大一条潮汐水道里第一次干净地测到它，跨越了好几个数量级。这和「相变与临界」里讲的<strong>普适性</strong>是一种味道：微观细节被一层层抹掉，只剩少数几个量决定行为——重整化群的直觉在这里同样适用。但湍流没有被"解决"：小尺度上能量的分布是<strong>阵发</strong>的，平静与剧烈交替，实测偏离科尔莫戈罗夫的简单标度，至今没有从方程推出的精确理论。费曼在讲义里把湍流称为一个古老、跨越众多领域、至今未解的物理问题。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 金融 / 计算</span>
+<ul>
+<li><strong>汇率里的级联</strong>：1996 年《自然》一篇论文发现，美元–马克汇率在不同时间尺度上的涨跌分布，和湍流速度差的分布形状惊人相似：大尺度近似正态，越往短时间越"肥尾"。像的是多尺度传递，不像的是：市场没有一条守恒的"能量"在往下流。</li>
+<li><strong>为什么天气预报算不到毫米</strong>：要直接模拟所有涡，网格数大约按 <var>Re</var><sup>9/4</sup> 增长，总计算量约按 <var>Re</var><sup>3</sup> 增长。大气的 <var>Re</var> 极大，所以模式只算大涡，小涡用"次网格模型"估计——近年这些模型越来越多由机器学习来学。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：湍流是一道能量瀑布，中间那段只记得流量，不记得源头。</div>
+<details class="q"><summary><b>思考：</b>二维的流动（比如很薄的大气层、肥皂膜）也会这样往小处级联吗？</summary><div class="qa">不会，主要方向反过来。1967 年 Kraichnan 指出，二维湍流的能量倾向于从小涡往大涡汇聚（"逆级联"），这是木星大红斑那样的巨大涡旋能长期存在的原因之一。</div></details>
+</div>
+</div>
+
+<div class="cx">
+<h2>越界 · 跨学科的联想</h2>
+<div class="crossx"><ul>
+<li><b>佛学 · 漩涡与无我</b>：河里的漩涡能存在几个小时，水却每秒都在换——它是一个<strong>样式</strong>，不是一块东西。《弥兰陀王问经》用整夜燃烧的灯焰说"前后非一亦非异"，是同一个结构。不像的地方：漩涡完全由外部压强差维持，佛学要讲的是经验者本身。</li>
+<li><b>西方哲学 · 怀特海</b>：1925 年《科学与近代世界》提出"误置具体性的谬误"——把抽象当成实在。"一点处的流速"正是这样的抽象：在克努森数小时极好用，当成世界的最底层就错了。连续介质是一张好地图，不是领土。</li>
+<li><b>神经科学 · 神经元雪崩</b>：2003 年 Beggs 和 Plenz 在大鼠脑片里发现，神经活动以大小呈幂律分布的"雪崩"传播，没有特征尺度，和惯性区的无标度相似。但雪崩是一次次触发后熄灭，湍流是持续驱动下的稳定流动；两者都"跨尺度"，机制并不相同。</li>
+<li><b>分布式系统 · 拥塞崩溃</b>：1986 年互联网发生"拥塞崩溃"，一段链路的有效吞吐跌到原来的千分之一左右。Van Jacobson 1988 年的 TCP 拥塞控制靠"丢包就减速"的反馈恢复了平稳。像转捩：负载过某个阈值，平顺流动突然塌成重传风暴；不像：网络能加反馈这道"黏性"，大自然不会替你加。</li>
+</ul></div>
+</div>
+
+<div class="tk">
+<h2>十条要点</h2>
+<ol class="takeaways">
+<li>连续介质假设把约 10²⁵ 个乱撞的分子抹平成光滑的场，只保留密度、速度、压强等平均量。</li>
+<li>克努森数等于分子平均自由程除以关心的尺度，远小于 1 时才能把气体或液体当连续介质。</li>
+<li>2025 年邓煜、Hani、马骁从硬球粒子出发，严格推出玻尔兹曼方程与流体方程，推进了希尔伯特第六问题。</li>
+<li>流体方程里的不可逆黏性，来自把海量粒子信息压缩成少数平均量的过程本身。</li>
+<li>纳维–斯托克斯方程是一小团流体的牛顿第二定律：压强差、黏性和外力共同决定它的加速度。</li>
+<li>纳维–斯托克斯方程里"流动搬运流动自己"的那一项是非线性的，湍流的复杂性就来自这一项。</li>
+<li>三维纳维–斯托克斯方程的解是否永远保持光滑，是悬赏一百万美元、至今未解的千禧年难题。</li>
+<li>雷诺数是惯性与黏性之比，同一雷诺数下流动形态相同，所以缩小的模型能在风洞里替真飞机试飞。</li>
+<li>圆管流约在雷诺数 2040 处转为持续湍流：在这之上，湍流团分裂得比衰减得快，像传染病越过爆发阈值。</li>
+<li>科尔莫戈罗夫用量纲分析得出惯性区能谱按 −5/3 次方下降，这条规律普适，但小尺度的阵发性至今没有精确理论。</li>
+</ol>
+</div>
+
+<div class="deep">
+<h2>深入思考</h2>
+<details><summary>纳维–斯托克斯方程就算会"爆掉"，物理学家为什么不太慌？</summary>
+<div class="body">因为速度趋于无穷之前，涡早已细到分子尺度，克努森数不再小，连续介质假设本身先失效了——真实的水不会爆，只是方程在那一刻不再描述水。但数学家在意的问题依旧真实：如果方程能爆掉，就说明它自身的逻辑里藏着一个奇点，它的适用边界由数学而非实验画定。2016 年陶哲轩构造了一个"平均化"版本的纳维–斯托克斯方程，证明它会在有限时间内爆掉，说明任何证明光滑性的办法，都必须用到真方程特有的结构。</div></details>
+<details><summary>湍流是随机的，还是确定的？</summary>
+<div class="body">方程本身完全确定，没有掷骰子。但湍流是<strong>混沌</strong>的：初始状态里极小的差别会被迅速放大，所以只能做统计预测——平均速度、能谱、阻力，而不是每个涡的位置。这就是天气预报的上限大约在两周的原因。更微妙的是，在高雷诺数下，小尺度的不确定性会以有限时间传到大尺度，"测得再准也没用"不再只是实际困难，而像是方程本身的性质。</div></details>
+<details><summary>AI 能"解决"湍流吗？</summary>
+<div class="body">分两层看。<strong>预测</strong>层面，机器学习已经很强：天气模型、次网格模型、加速数值模拟都已投入实用。<strong>理解</strong>层面，它也开始参与数学：2025 年有研究团队用物理约束的神经网络，配合高精度数值方法，在与流体相关的简化方程里找到了一族此前未知的"不稳定奇点"候选解，为严格证明铺路。但千禧年难题要的是证明，不是高置信度的数值。AI 在这里最像一个极强的实验助手：帮人找到值得证明的东西。</div></details>
+</div>
+
+<div class="read">
+<h2>延伸阅读</h2>
+<ul>
+<li><a href="https://www.feynmanlectures.caltech.edu/II_41.html">费曼物理学讲义 第二卷第 41 章：The Flow of Wet Water</a>——黏性、雷诺数与湍流的经典入门</li>
+<li><a href="https://www.claymath.org/millennium/navier-stokes-equation/">克雷数学研究所：Navier–Stokes Equation 千禧年难题</a>——官方问题陈述</li>
+<li><a href="https://arxiv.org/abs/2503.01800">Deng, Hani, Ma（2025）：Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory</a>——从硬球到流体方程的严格推导</li>
+<li><a href="https://doi.org/10.1119/1.10903">E. M. Purcell（1977）：Life at Low Reynolds Number</a>——细菌为何没有惯性，扇贝定理</li>
+<li><a href="https://en.wikipedia.org/wiki/Reynolds_number">Wikipedia：Reynolds number</a>——雷诺实验与各种流动的典型数值</li>
+<li><a href="https://en.wikipedia.org/wiki/Energy_cascade">Wikipedia：Energy cascade</a>——理查森级联与科尔莫戈罗夫 1941 理论</li>
+</ul>
+</div>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/lightbox.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body>
+</html>
