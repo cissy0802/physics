@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>物理：核物理、恒星引擎与受控核聚变 · Day 41</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#141b2e; --panel2:#0f1626;
+    --ink:#dbe1f0; --muted:#96a0ba; --head:#f0f3fb;
+    --blue:#5b9bff; --amber:#f0ad5a; --line:#26314c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+    line-height:1.85; overflow-wrap:break-word; word-break:break-word;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:38px 22px 90px}
+  h1,h2,h3,.serif{font-family:Georgia,"Noto Serif SC",serif}
+  /* header */
+  header{border-bottom:2px solid var(--blue); padding-bottom:22px; margin-bottom:30px}
+  .kicker{font-size:.82rem; letter-spacing:.14em; color:var(--blue); font-weight:600; text-transform:uppercase}
+  h1{font-size:2rem; line-height:1.3; margin:.35em 0 .3em; color:var(--head)}
+  .meta{font-size:.86rem; color:var(--muted); margin-bottom:.9em}
+  .tagline{font-size:1.02rem; color:#c3cbe0; font-style:italic}
+  /* intro */
+  .intro{background:var(--panel2); border-left:4px solid var(--amber); padding:16px 20px; border-radius:0 8px 8px 0; margin-bottom:34px; font-size:.98rem}
+  .intro b{color:var(--head)}
+  /* cards */
+  .card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:0 10px 10px 0; padding:22px 24px; margin-bottom:26px; box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .card h2{font-size:1.32rem; margin:0 0 2px; color:var(--head)}
+  .en{font-size:.9rem; color:var(--muted); font-weight:400}
+  .pill{display:inline-block; font-size:.72rem; background:var(--panel2); color:var(--blue); border:1px solid #2b3a5e; padding:2px 10px; border-radius:20px; margin-top:8px; letter-spacing:.03em}
+  .field{margin-top:15px}
+  .field .lab{font-family:Georgia,"Noto Serif SC",serif; font-weight:700; color:var(--amber); font-size:.9rem; letter-spacing:.02em; display:block; margin-bottom:3px}
+  .xref{background:rgba(240,173,90,.07); border:1px dashed #6a5326; border-radius:8px; padding:11px 15px; font-size:.93rem}
+  .xref .lab{color:var(--amber)}
+  .xref ul{margin:9px 0 6px; padding-left:20px}
+  .xref li{margin:5px 0}
+  .punch{border-top:1px dashed var(--line); margin-top:16px; padding-top:13px}
+  .punch .one{font-weight:600; color:var(--head)}
+  .punch .q{font-size:.93rem; color:var(--muted); margin-top:5px}
+  .punch .q b{color:var(--amber); font-style:normal}
+  strong{color:var(--head)}
+  /* self-contained math (no MathJax dependency for light formulas) */
+  var{font-family:Georgia,"Noto Serif SC",serif; font-style:italic; color:#eaeefb}
+  .eq{text-align:center; font-family:Georgia,"Noto Serif SC",serif; font-size:1.35rem; color:var(--head); margin:16px 0}
+  .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .15em}
+  .frac .fnum{display:block; padding:0 7px; border-bottom:1.6px solid var(--ink); line-height:1.4}
+  .frac .fden{display:block; padding:0 7px; line-height:1.4}
+  .eq .zero{font-weight:700; color:var(--blue)}
+  .gloss{font-size:.9rem; color:#c3cbe0; background:var(--panel2); border-radius:8px; padding:10px 14px; margin:2px 0 12px}
+  .nowrap{white-space:nowrap}
+  /* figures */
+  figure{margin:16px 0 4px; text-align:center}
+  figcaption{font-size:.82rem; color:var(--muted); margin-top:7px}
+  svg{max-width:100%; height:auto}
+  /* deep think */
+  .deep{margin-top:42px}
+  .deep>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  details{background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px 18px; margin:11px 0}
+  summary{cursor:pointer; font-weight:600; color:var(--head); padding:12px 0; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ "; color:var(--blue)}
+  details[open] summary::before{content:"▾ "}
+  details .body{padding:2px 0 14px; font-size:.95rem; color:#c3cbe0; border-top:1px dashed var(--line)}
+  /* reading */
+  .read{margin-top:40px; background:var(--panel2); border-radius:10px; padding:20px 24px}
+  .read h2{font-size:1.15rem; margin:.2em 0 .5em; color:var(--head)}
+  .read ul{margin:0; padding-left:20px; font-size:.92rem; color:#c3cbe0}
+  .read li{margin:7px 0}
+  .read a{color:var(--blue)}
+  .read a:hover{color:var(--amber)}
+  .note{margin-top:30px; font-size:.8rem; color:#5b6480; text-align:center}
+  .punch details.q{margin-top:5px}
+  .punch details.q summary{cursor:pointer;list-style:none}
+  .punch details.q summary::-webkit-details-marker{display:none}
+  .punch details.q summary::before{content:"▸ ";color:var(--amber)}
+  .punch details.q[open] summary::before{content:"▾ "}
+  .punch details.q summary b{color:var(--amber);font-style:normal}
+  .punch .qa{color:#c3cbe0;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  /* crossovers & takeaways (2026-10-17) */
+  .cx,.tk{margin-top:42px}
+  .cx>h2,.tk>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  .crossx{border:1px solid rgba(240,173,90,.32); border-radius:12px; padding:4px 22px; background:rgba(240,173,90,.05)}
+  .crossx ul{list-style:none; margin:0; padding:0}
+  .crossx li{margin:14px 0; font-size:.95rem; color:#c3cbe0}
+  .crossx b{color:var(--amber)}
+  .takeaways{counter-reset:tk; list-style:none; margin:0; padding:0; border:1px solid rgba(91,155,255,.3); border-radius:12px; background:rgba(91,155,255,.04)}
+  .takeaways li{counter-increment:tk; position:relative; margin:0; padding:11px 18px 11px 52px; border-top:1px solid rgba(91,155,255,.12); font-size:.95rem; line-height:1.75}
+  .takeaways li:first-child{border-top:none}
+  .takeaways li::before{content:counter(tk,decimal-leading-zero); position:absolute; left:18px; top:12px; font-family:"SF Mono",Menlo,monospace; font-size:.78rem; color:var(--blue)}
+  sup,sub{font-size:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">物理 · Physics</div>
+<h1>核物理、恒星引擎与受控核聚变</h1>
+<div class="meta">Day 41 · 2026 · Phase J 经典支柱补齐</div>
+<div class="tagline">太阳核心每立方米的发热功率，比不上一堆正在发酵的堆肥。</div>
+</header>
+<div class="intro">
+你身上的碳、血里的铁、戒指上的金，没有一样是地球自己造的——它们都是在恒星里、或者恒星死亡的那一刻<b>锻造</b>出来的。锻造的规则只有一条曲线：原子核里每个质子和中子被"绑"得有多紧。从这条曲线出发，能读懂太阳为什么能稳烧百亿年、金子从哪来，也能读懂人类为什么七十年还没把这团火装进瓶子。反直觉的地方在于：恒星之所以能发光，<b>不是因为它够热，而是因为量子力学允许粒子穿墙</b>。
+</div>
+<!-- Card 1 -->
+<div class="card">
+<h2>结合能曲线：为什么铁是终点 <span class="en">The Binding-Energy Curve</span></h2>
+<span class="pill">核物理 · 1935 魏茨泽克液滴模型</span>
+<div class="field"><span class="lab">直觉</span>
+  原子核里挤着带正电的质子，它们本该互相弹开。把它们按住的是<strong>强核力</strong>：极强，但手臂极短，只够得着贴身的邻居，约 1 飞米（10<sup>−15</sup> 米，原子核本身的尺度）外就迅速消失。电的排斥却是长臂的，每个质子都推着核里所有别的质子。于是小核越抱团越牢；核一大，强力够不着对面，排斥却照单全收，反而越来越松。</div>
+<div class="field"><span class="lab">机制</span>
+  把一个核拆成单独的质子和中子，要付出的能量叫<strong>结合能</strong>，它直接表现为质量的亏损：
+  <div class="eq"><var>B</var> = (<var>Z</var><var>m</var><sub>p</sub> + <var>N</var><var>m</var><sub>n</sub> − <var>M</var>) <var>c</var><sup>2</sup></div>
+<div class="gloss"><var>Z</var> 是质子数，<var>N</var> 是中子数，<var>m</var><sub>p</sub>、<var>m</var><sub>n</sub> 是单个质子、中子的质量，<var>M</var> 是组装好的核的质量，<var>c</var> 是光速。括号里是"零件总重减去成品重量"：组装好的核<strong>比零件轻</strong>，少掉的质量就是绑紧时放出的能量。氦-4 比两质子加两中子轻约 0.7%。</div>
+  把 <var>B</var> 除以核子数（质子加中子），画成曲线：从氢起急剧上升，氦-4 是一个尖峰，在铁、镍附近登顶（每个核子约 8.8 兆电子伏），之后缓缓下滑到铀。<strong>朝山顶走就放能</strong>：轻核合并（聚变）往右上爬，重核分裂（裂变）往左上爬。</div>
+<figure>
+<svg viewBox="0 0 620 330" role="img" aria-label="每核子结合能随质量数变化的曲线，铁镍附近最高">
+<defs>
+<marker id="af1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><path d="M0,0 L12,4.5 L0,9 Z" fill="#f0ad5a"/></marker>
+<marker id="af2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><path d="M0,0 L12,4.5 L0,9 Z" fill="#8fb4ff"/></marker>
+</defs>
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<line x1="60" y1="270" x2="590" y2="270" stroke="#96a0ba" stroke-width="1.5"/><polygon points="600,270 588,264 588,276" fill="#96a0ba"/>
+<line x1="60" y1="270" x2="60" y2="40" stroke="#96a0ba" stroke-width="1.5"/><polygon points="60,30 54,42 66,42" fill="#96a0ba"/>
+<g fill="#96a0ba" font-size="10.5" text-anchor="end"><text x="54" y="274">0</text><text x="54" y="178">4</text><text x="54" y="82">8</text></g>
+<g stroke="#26314c" stroke-width="1"><line x1="61" y1="174" x2="590" y2="174"/><line x1="61" y1="78" x2="590" y2="78"/></g>
+<g fill="#96a0ba" font-size="10.5" text-anchor="middle"><text x="60" y="288">0</text><text x="170" y="288">50</text><text x="280" y="288">100</text><text x="390" y="288">150</text><text x="500" y="288">200</text></g>
+<text x="600" y="36" fill="#96a0ba" font-size="11.5" text-anchor="end">每核子结合能（兆电子伏）</text>
+<text x="590" y="312" fill="#96a0ba" font-size="11.5" text-anchor="end">质量数 A（质子 + 中子）</text>
+<path d="M62,270 L64,243 L67,208 L69,100 L73,142 L86,86 L95,78 L105,74 L130,68 L183,59 L210,59 L250,61 L324,66 L380,70 L440,74 L518,81 L577,88 L584,88" fill="none" stroke="#5b9bff" stroke-width="2.6"/>
+<g fill="#dbe1f0"><circle cx="64" cy="243" r="3.5"/><circle cx="69" cy="100" r="4"/><circle cx="183" cy="59" r="5" fill="#f0ad5a"/><circle cx="577" cy="88" r="4"/></g>
+<text x="70" y="248" fill="#dbe1f0" font-size="11.5">氘</text>
+<text x="76" y="112" fill="#dbe1f0" font-size="11.5">氦-4</text>
+<text x="183" y="46" fill="#f0ad5a" font-size="12" font-weight="700" text-anchor="middle">铁-56 / 镍-62：山顶</text>
+<text x="577" y="106" fill="#dbe1f0" font-size="11.5" text-anchor="end">铀-235</text>
+<line x1="90" y1="205" x2="160" y2="125" stroke="#f0ad5a" stroke-width="2.2" marker-end="url(#af1)"/>
+<text x="140" y="214" fill="#f0ad5a" font-weight="700">聚变：轻核合并</text>
+<text x="140" y="230" fill="#f2d9b0" font-size="11">（恒星、氢弹、聚变堆）</text>
+<line x1="560" y1="135" x2="350" y2="112" stroke="#8fb4ff" stroke-width="2.2" marker-end="url(#af2)"/>
+<text x="455" y="160" fill="#8fb4ff" font-weight="700" text-anchor="middle">裂变：重核分裂</text>
+<text x="455" y="176" fill="#bcd2ff" font-size="11" text-anchor="middle">（核电站、原子弹）</text>
+</g></svg>
+<figcaption>朝山顶走就放能。铁和镍附近的核最紧，往哪边走都要倒贴能量。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  严格说，"每核子结合能"最高的是镍-62，铁-56 略低一点；但把质子比中子略轻也算进去，铁-56 是"每个核子平均最轻"的核。两种说法指向同一处山顶：<strong>从这里往外，无论合并还是分裂都不再出能量</strong>。这就是为什么恒星烧到铁就熄火——铁不是燃料，是灰烬。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 能源 / AI</span>
+<ul>
+<li><strong>百万倍的差距</strong>：烧煤是电子在原子之间重新排列，每次反应放几个电子伏；铀核裂变一次放约 2 亿电子伏。1 千克铀-235 完全裂变约放 8×10<sup>13</sup> 焦，相当于近三千吨煤。化学能和核能差的，正是电子轨道和核力的尺度差。</li>
+<li><strong>AI 数据中心转向核电</strong>：2024 年 9 月，微软与 Constellation 签下 20 年购电协议，重启三哩岛 1 号机组为其数据中心供电；同年 10 月谷歌与 Kairos Power 签约采购小型模块化反应堆的电力。算力的尽头，开始撞上这条曲线。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：原子核越接近铁越紧；能量，就是往铁走时掉下来的那点质量。</div>
+<details class="q"><summary><b>思考：</b>氦-4 在曲线上为什么是一个突出的尖峰？</summary><div class="qa">两个质子、两个中子正好各自成对填满最低的能级，像一个满壳层，特别稳。所以重核衰变时常常整块吐出一个氦-4（α 衰变），恒星烧氢的产物也正是氦。</div></details>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="card">
+<h2>恒星的引擎：靠隧穿慢慢烧 <span class="en">Stellar Engines and Quantum Tunneling</span></h2>
+<span class="pill">恒星物理 · 1928 伽莫夫 / 1939 贝特</span>
+<div class="field"><span class="lab">直觉</span>
+  两个质子要聚变，得先近到强核力够得着，可电的排斥在那之前就竖起一堵墙。按经典物理，太阳核心约 1500 万度的温度，质子的平均动能只有翻墙所需的几百分之一，太阳<strong>根本不该亮</strong>。救场的是量子力学：粒子是一团波，波可以渗进墙里、从另一边漏出来，这叫<strong>量子隧穿</strong>。墙越高越厚，漏过去的机会就按指数变小，但不会是零。</div>
+<div class="field"><span class="lab">机制</span>
+  1928 年伽莫夫用隧穿解释了 α 衰变，次年它被用到恒星上。穿墙概率大致是
+  <div class="eq"><var>P</var> ≈ e<sup>−√(<var>E</var><sub>G</sub> / <var>E</var>)</sup></div>
+<div class="gloss">e 约等于 2.718，e 的负几次方就是"指数般地小"；<var>E</var> 是两个质子碰撞时的能量；<var>E</var><sub>G</sub> 叫<strong>伽莫夫能</strong>，由电荷大小决定，两个质子约 49 万电子伏。核心里质子的典型热能只有约 1.3 千电子伏，平方根里的比值有几百，<var>P</var> 小得惊人。</div>
+  真正贡献聚变的，是比平均快好几倍、又不至于稀少到没有的一小撮质子，落在叫<strong>伽莫夫峰</strong>的能量窗口里。更慢的一步在后面：两个质子撞上之后，还要有一个质子借弱相互作用变成中子才能结成氘，这极难发生。核心里一个质子平均要等约百亿年才轮到一次。1939 年贝特算清了氢变氦的完整反应链，后来因此获诺贝尔奖。</div>
+<figure>
+<svg viewBox="0 0 620 290" role="img" aria-label="库仑势垒与量子隧穿：质子能量远低于势垒顶部，仍有小概率穿过">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<line x1="60" y1="200" x2="590" y2="200" stroke="#96a0ba" stroke-width="1.5"/><polygon points="600,200 588,194 588,206" fill="#96a0ba"/>
+<line x1="60" y1="270" x2="60" y2="40" stroke="#96a0ba" stroke-width="1.5"/><polygon points="60,30 54,42 66,42" fill="#96a0ba"/>
+<text x="70" y="36" fill="#96a0ba" font-size="11.5">势能</text>
+<text x="590" y="222" fill="#96a0ba" font-size="11.5" text-anchor="end">两个质子的距离 →</text>
+<path d="M62,255 L120,255 L120,58 C150,110 200,150 300,170 C380,182 480,190 585,194" fill="none" stroke="#5b9bff" stroke-width="2.6"/>
+<rect x="62" y="230" width="58" height="25" fill="#f0ad5a" fill-opacity=".14"/>
+<text x="91" y="247" fill="#f0ad5a" font-size="11" text-anchor="middle">强核力</text>
+<text x="128" y="56" fill="#bcd2ff" font-size="11.5">库仑势垒（电的排斥）</text>
+<line x1="120" y1="176" x2="585" y2="176" stroke="#f0ad5a" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="585" y="160" fill="#f0ad5a" font-size="11.5" text-anchor="end">质子带来的能量（远低于墙顶）</text>
+<line x1="350" y1="176" x2="350" y2="200" stroke="#96a0ba" stroke-width="1"/>
+<text x="350" y="240" fill="#96a0ba" font-size="11" text-anchor="middle">经典：在这里被弹回</text>
+<line x1="350" y1="200" x2="350" y2="228" stroke="#96a0ba" stroke-width="1" stroke-dasharray="2 2"/>
+<path d="M125,176 Q235,166 345,176" fill="none" stroke="#f0ad5a" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="225" y="192" fill="#f2d9b0" font-size="11.5" text-anchor="middle" font-weight="700">量子：小概率穿墙</text>
+<g fill="none" stroke="#f0ad5a" stroke-width="1.6"><path d="M400,176 q6,-7 12,0 t12,0 t12,0 t12,0"/><path d="M68,232 q4,-7 8,0 t8,0 t8,0 t8,0 t8,0"/></g>
+</g></svg>
+<figcaption>示意图。质子的波在墙里按指数衰减，墙的另一边仍留下一点点振幅。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  太阳的燃料和氢弹差不多，可它的核心每立方米只发出约 276 瓦——<strong>比一堆发酵的堆肥还低</strong>，按体积算远不如你的身体，太阳耀眼只因为它大得离谱。这份"慢"恰是生命的前提：大质量恒星烧得快，只活几百万年。太阳还自带恒温器：烧得太旺，核心受热膨胀、变稀变冷，反应就慢下来；烧得太弱，引力压紧核心升温，反应又加快。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 生物 / 工程</span>
+<ul>
+<li><strong>酶也在隧穿</strong>：Judith Klinman 等人从 1980 年代末起测到，一些酶搬运氢原子时的同位素效应大得无法用"翻越能垒"解释，氢是隧穿过去的，酶的骨架振动把两边拉近、让墙变薄。</li>
+<li><strong>用隧穿看原子</strong>：1981 年 Binnig 和 Rohrer 发明扫描隧道显微镜，针尖离表面差一个原子直径，隧穿电流就差约十倍，于是能"摸"出单个原子，1986 年获诺贝尔奖。你手机里的闪存，也是靠电子隧穿进出一层绝缘层来写入数据。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：恒星发光靠的不是够热，而是量子力学开的那道小缝。</div>
+<details class="q"><summary><b>思考：</b>如果弱相互作用强得多，质子一撞就能变成氘，太阳会怎样？</summary><div class="qa">氢会烧得极快，太阳可能在远短于地质年代的时间里烧完，甚至更不稳定。地球上的生命需要几十亿年慢火，弱相互作用的"弱"在这里是福气。</div></details>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="card">
+<h2>锻造重元素：超新星与中子星并合 <span class="en">Forging the Heavy Elements</span></h2>
+<span class="pill">核合成 · 1957 B²FH / 2017 GW170817</span>
+<div class="field"><span class="lab">直觉</span>
+  恒星像一层层叠起来的炉子：氢烧成氦，氦烧成碳和氧，再往上烧出硅，最后在核心积起一团铁。铁是山顶，再烧就倒贴能量，炉子在这里熄火。那比铁更重的金、铂、铀从哪来？靠的不是"烧"，而是<strong>往核里塞中子</strong>——中子不带电，没有那堵电的墙，可以直接钻进去。</div>
+<div class="field"><span class="lab">机制</span>
+  一个核吞下中子变重；中子太多时，核里一个中子发生 <strong>β 衰变</strong>（中子变成质子，放出一个电子和一个反中微子），原子序数加 1，变成下一个元素：
+  <div class="eq">中子俘获：<var>A</var> → <var>A</var>+1 　 β 衰变：<var>Z</var> → <var>Z</var>+1</div>
+<div class="gloss"><var>A</var> 是质量数（核子总数），<var>Z</var> 是原子序数（质子数，决定是哪种元素）。中子来得慢，核来得及衰变，沿稳定核一步步爬，叫 <strong>s 过程</strong>（slow），发生在年老的红巨星里；中子像暴雨一样砸来，核来不及衰变就塞满中子、事后再连串衰变回来，叫 <strong>r 过程</strong>（rapid），需要极端的中子密度。</div>
+  1957 年 Burbidge 夫妇、Fowler 和 Hoyle 的长文（简称 B²FH）与同年 Cameron 的工作，奠定了"元素在恒星里锻造"的图景。大质量恒星的铁核一旦超过约 1.4 个太阳质量，电子压力撑不住，核心在不到一秒内坍缩成中子星，外层反弹炸开，即<strong>核心坍缩型超新星</strong>。1987 年大麦哲伦云的超新星 SN 1987A，地下探测器接住了约两打中微子，证实了这幅图景。</div>
+<div class="field"><span class="lab">反直觉的重点</span>
+  人们曾以为金主要来自超新星，但模拟一直难以从中产出足够的 r 过程元素。2017 年 8 月 17 日，LIGO 和 Virgo 探测到两颗中子星并合的引力波（GW170817），随后望远镜看到一团迅速变红的"千新星"，光谱显示有大量重元素生成，2019 年还在其中认出了锶。中子星并合成了 r 过程的头号来源，但它是不是<strong>唯一</strong>来源仍有争议。</div>
+<div class="field xref"><span class="lab">跨学科对读 · 地质</span>
+<ul>
+<li><strong>用星尘给地球定年</strong>：铀是 r 过程的产物，它以固定的速率衰变成铅。1956 年 Clair Patterson 测量陨石里的铅同位素，定出地球约 45.5 亿岁，这个数字至今基本没变。</li>
+<li><strong>地球内部的热一半来自星尘</strong>：2011 年日本 KamLAND 实验测到从地球内部来的"地球中微子"，推算铀和钍衰变贡献了约 20 太瓦，约占地球向外散热的一半。板块运动有一部分是远古星尘在推。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：铁以下的元素是恒星烧出来的，铁以上的是中子塞出来的。</div>
+<details class="q"><summary><b>思考：</b>为什么宇宙里金比铁稀少得多？</summary><div class="qa">铁是每颗大质量恒星都会正常烧到的终点，产量大；金得靠罕见的极端事件（如中子星并合）在一瞬间塞进大量中子，事件少、产量低。稀有程度直接反映了锻造它所需的条件有多罕见。</div></details>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="card">
+<h2>受控核聚变：把太阳装进瓶子 <span class="en">Controlled Fusion</span></h2>
+<span class="pill">聚变能 · 1955 劳森 / 2022 NIF 点火</span>
+<div class="field"><span class="lab">直觉</span>
+  地球上造不出太阳的引力，没法靠体积慢慢烧，只能反着来：挑最好烧的燃料（氘和氚，两种重氢），把它加热到约 1 亿度——比太阳核心还热好几倍——再想办法<strong>关住</strong>它足够久。关法有两种：用强磁场把带电的等离子体悬在真空里（<strong>磁约束</strong>，甜甜圈形的托卡马克、扭麻花形的仿星器），或者用激光在十亿分之几秒内把一粒燃料从四面八方猛压（<strong>惯性约束</strong>），靠它自己的惯性在飞散前烧完。</div>
+<div class="field"><span class="lab">机制</span>
+  1955 年英国工程师劳森给出了"划不划算"的门槛，今天常写成<strong>三乘积判据</strong>：
+  <div class="eq"><var>n</var> · <var>T</var> · <var>τ</var><sub>E</sub> ≳ 3×10<sup>21</sup> keV·s/m³</div>
+<div class="gloss"><var>n</var> 是每立方米有多少个燃料粒子（密度），<var>T</var> 是温度，用千电子伏 keV 计，1 keV 约 1160 万度；<var>τ</var><sub>E</sub>（读作 tau）是<strong>能量约束时间</strong>：不再加热时，等离子体的热量能留多久。≳ 读作"大于或约等于"。三者乘积过线，聚变放出的热就足以维持自身温度，叫<strong>点火</strong>。磁约束走"稀而久"，惯性约束走"密而短"。</div>
+  成绩看增益 <var>Q</var> = 聚变放出的能量 ÷ 送进去的能量。美国利弗莫尔实验室的国家点火装置（NIF）用 192 束激光：2022 年 12 月送进 2.05 兆焦、放出 3.15 兆焦，<var>Q</var> ≈ 1.5，人类第一次让聚变放出的能量超过打在靶上的能量；2025 年 4 月放出 8.6 兆焦，<var>Q</var> ≈ 4.1。</div>
+<figure>
+<svg viewBox="0 0 620 250" role="img" aria-label="NIF 能量账本：靶增益大于 1，但电网输入约 300 兆焦，远超聚变产出">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<text x="20" y="28" fill="#dbe1f0" font-weight="700">同一把尺子（线性刻度，兆焦 MJ）</text>
+<text x="160" y="64" fill="#dbe1f0" text-anchor="end">电网 → 激光器</text>
+<rect x="170" y="50" width="420" height="20" fill="#5b9bff" fill-opacity=".75"/>
+<text x="580" y="65" fill="#0a0e1a" font-weight="700" text-anchor="end">约 300（2022 量级）</text>
+<text x="160" y="104" fill="#dbe1f0" text-anchor="end">激光打在靶上</text>
+<rect x="170" y="90" width="3" height="20" fill="#8fb4ff"/>
+<text x="182" y="105" fill="#bcd2ff">≈ 2</text>
+<text x="160" y="144" fill="#dbe1f0" text-anchor="end">聚变放出 · 2022</text>
+<rect x="170" y="130" width="4.4" height="20" fill="#f0ad5a"/>
+<text x="183" y="145" fill="#f2d9b0">3.15（Q ≈ 1.5）</text>
+<text x="160" y="184" fill="#dbe1f0" text-anchor="end">聚变放出 · 2025</text>
+<rect x="170" y="170" width="12" height="20" fill="#f0ad5a"/>
+<text x="190" y="185" fill="#f2d9b0">8.6（Q ≈ 4.1）</text>
+<line x1="170" y1="44" x2="170" y2="200" stroke="#96a0ba" stroke-width="1"/>
+<text x="310" y="226" fill="#f0ad5a" text-anchor="middle" font-weight="700">靶增益已经大于 1，整座电站的增益还差约两个数量级</text>
+</g></svg>
+<figcaption>示意。电网输入是 2022 年那次打靶的公开量级；要发电还得把热转成电，又损失一半以上。</figcaption>
+</figure>
+<div class="field"><span class="lab">反直觉的重点</span>
+  "点火成功"和"能发电"之间隔着两个数量级。NIF 的 <var>Q</var> 只算打到靶上的激光；而为这约 2 兆焦激光充能，要从电网取约 300 兆焦，它的闪光灯泵浦激光效率不到 1%。电站要看<strong>工程增益</strong>（发出的电 ÷ 整座电站耗的电），还得每秒打好几发、靶丸便宜、氚能自己增殖。磁约束一边，纪录是 1997 年欧洲 JET 的 <var>Q</var> ≈ 0.67，2023 年 JET 退役前在约 5 秒内放出 69 兆焦；国际热核聚变实验堆 ITER 的氘氚运行已推迟到 2039 年前后。物理门槛跨过去了，工程的山才刚开始爬。</div>
+<div class="field xref"><span class="lab">跨学科对读 · AI / 商业</span>
+<ul>
+<li><strong>强化学习驾驭等离子体</strong>：2022 年 DeepMind 与瑞士洛桑联邦理工学院在《自然》发表，用强化学习训练的控制器直接操纵 TCV 托卡马克的 19 组磁线圈，把等离子体塑造成多种形状，甚至同时维持两团。</li>
+<li><strong>拿日期校准炒作</strong>：2023 年聚变初创公司 Helion 与微软签约，承诺 2028 年起供电 50 兆瓦。这是可检验的承诺：到时看电表，不看新闻稿。</li>
+</ul></div>
+<div class="punch">
+<div class="one">一句话：点火证明了物理可行，账本才决定它能不能成为能源。</div>
+<details class="q"><summary><b>思考：</b>聚变堆会不会像核电站那样"失控熔毁"？</summary><div class="qa">不会以那种方式。聚变堆里任一时刻只有几克燃料，约束一出问题等离子体就冷却熄灭，没有链式反应可以失控。但它并非毫无放射性：氚有放射性，高能中子会把堆壁材料"活化"，仍要处理放射性废料，只是寿命短得多。</div></details>
+</div>
+</div>
+<div class="cx">
+<h2>越界 · 跨学科的联想</h2>
+<div class="crossx"><ul>
+<li><b>心理学 · 规划谬误</b>：1979 年卡尼曼与特沃斯基提出，人从"内部视角"规划时系统性地低估工期。"聚变永远还差三十年"是规划谬误在大科学上的样本。不像的是，聚变有劳森判据这把外部标尺，迟到能被逐项核对。</li>
+<li><b>复杂性科学 · 雏菊世界</b>：1983 年 Watson 与 Lovelock 用一个只有黑白两种雏菊的玩具行星，演示了生物如何靠负反馈把行星温度稳在适合的区间。太阳的恒温器是同一结构：偏离就被拉回。不像：雏菊世界是思想实验，太阳的反馈由气体定律保证。</li>
+<li><b>生物进化 · 能量与复杂性</b>：2010 年 Nick Lane 与 William Martin 在《自然》论证，真核细胞能长出复杂的基因组，是因为线粒体让每个基因可用的能量多了几个数量级。和结合能曲线一样，能量门槛决定能搭出多复杂的东西；不同的是，细胞的门槛靠演化跨过，核的门槛由物理定死。</li>
+<li><b>东方哲学 · 薪尽火传</b>：《庄子·养生主》说"指穷于为薪，火传也，不知其尽也"——柴烧完了，火却传了下去。一代代恒星烧尽自己，把锻造出的元素抛进星际，下一代恒星和行星再用它们燃烧、成形。像在"形式延续、载体更替"；不像在庄子谈的是生命态度，元素却是物质在搬家。</li>
+</ul></div>
+</div>
+<div class="tk">
+<h2>十条要点</h2>
+<ol class="takeaways">
+<li>强核力极强但只够得着约 1 飞米内的邻居，电的排斥却作用于核里所有质子，所以大核反而越来越松。</li>
+<li>原子核比拆开的质子和中子更轻，亏损的质量乘以光速平方就是结合能。</li>
+<li>每核子结合能在铁、镍附近最高，轻核聚变和重核裂变都是朝这个山顶走而放出能量。</li>
+<li>恒星烧到铁就熄火，因为铁之后无论聚变还是裂变都不再放能，铁是恒星的灰烬。</li>
+<li>太阳核心的温度远不够让质子翻过电的排斥势垒，聚变依靠的是量子隧穿。</li>
+<li>质子聚变的第一步要靠弱相互作用把质子变成中子，极其缓慢，这让太阳能稳定燃烧约一百亿年。</li>
+<li>太阳核心的发热功率密度只有约每立方米 276 瓦，低于发酵的堆肥，太阳耀眼只因为体积巨大。</li>
+<li>比铁重的元素靠中子俘获加 β 衰变生成，慢速的 s 过程在红巨星里，快速的 r 过程需要极端中子密度。</li>
+<li>2017 年 GW170817 中子星并合的千新星观测，证实中子星并合是 r 过程重元素的重要来源。</li>
+<li>NIF 已让聚变放出的能量超过打在靶上的激光能量，但距离整座电站净发电仍差约两个数量级。</li>
+</ol>
+</div>
+<div class="deep">
+<h2>深入思考</h2>
+<details><summary>既然铁之后聚变不放能，为什么超新星还能把铁核"炸"出那么大的能量？</summary>
+<div class="body">超新星的能量不是核反应放的，而是<strong>引力</strong>放的。铁核坍缩成一颗半径约十几公里的中子星，掉下去的引力势能约 10<sup>46</sup> 焦——比太阳一百亿年发光的总和还多上百倍。其中约 99% 被中微子带走，只有约 1% 推动外层爆炸，可见光更少。核物理决定何时坍缩，引力决定这一下有多猛。</div></details>
+<details><summary>1989 年的"冷聚变"是怎么回事？</summary>
+<div class="body">1989 年 Fleischmann 和 Pons 宣布在室温电解重水时观测到异常热量，暗示钯电极里发生了聚变。各地迅速重复，多数得不到同样结果；更关键的是，真有那么多聚变就该伴随足以伤人的中子和伽马射线，而它们没有出现。这是一个关于"可重复性"和"能量账本必须平"的经典教训：库仑势垒不会因为电极换了材料就消失。</div></details>
+<details><summary>人类有没有已经在"用"聚变能？</summary>
+<div class="body">有，只是隔着 1.5 亿公里。光伏、风力、水力、乃至化石燃料（远古植物存下的阳光），归根结底都是太阳核心的聚变能。受控聚变要做的，是把这座远在天边的反应堆搬到眼前，难点正在于没有太阳的引力替你免费约束。</div></details>
+</div>
+<div class="read">
+<h2>延伸阅读</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Nuclear_binding_energy">Wikipedia：Nuclear binding energy</a>——结合能曲线、液滴模型与镍-62 / 铁-56 之争</li>
+<li><a href="https://en.wikipedia.org/wiki/Gamow_factor">Wikipedia：Gamow factor</a>——伽莫夫峰与恒星里的隧穿</li>
+<li><a href="https://doi.org/10.1103/RevModPhys.29.547">Burbidge, Burbidge, Fowler, Hoyle（1957）：Synthesis of the Elements in Stars</a>——B²FH 原始论文</li>
+<li><a href="https://en.wikipedia.org/wiki/GW170817">Wikipedia：GW170817</a>——中子星并合、千新星与重元素</li>
+<li><a href="https://en.wikipedia.org/wiki/Lawson_criterion">Wikipedia：Lawson criterion</a>——三乘积判据与各类装置的进展</li>
+<li><a href="https://lasers.llnl.gov/">LLNL：National Ignition Facility</a>——国家点火装置官方页面与点火实验记录</li>
+<li><a href="https://doi.org/10.1038/s41586-021-04301-9">Degrave 等（2022）：Magnetic control of tokamak plasmas through deep reinforcement learning</a>——《自然》论文</li>
+</ul>
+</div>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/lightbox.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body>
+</html>

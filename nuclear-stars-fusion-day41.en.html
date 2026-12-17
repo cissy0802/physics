@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Physics: Nuclear Physics, Stellar Engines &amp; Controlled Fusion · Day 41</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#141b2e; --panel2:#0f1626;
+    --ink:#dbe1f0; --muted:#96a0ba; --head:#f0f3fb;
+    --blue:#5b9bff; --amber:#f0ad5a; --line:#26314c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+    line-height:1.85; overflow-wrap:break-word; word-break:break-word;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:38px 22px 90px}
+  h1,h2,h3,.serif{font-family:Georgia,"Noto Serif SC",serif}
+  /* header */
+  header{border-bottom:2px solid var(--blue); padding-bottom:22px; margin-bottom:30px}
+  .kicker{font-size:.82rem; letter-spacing:.14em; color:var(--blue); font-weight:600; text-transform:uppercase}
+  h1{font-size:2rem; line-height:1.3; margin:.35em 0 .3em; color:var(--head)}
+  .meta{font-size:.86rem; color:var(--muted); margin-bottom:.9em}
+  .tagline{font-size:1.02rem; color:#c3cbe0; font-style:italic}
+  /* intro */
+  .intro{background:var(--panel2); border-left:4px solid var(--amber); padding:16px 20px; border-radius:0 8px 8px 0; margin-bottom:34px; font-size:.98rem}
+  .intro b{color:var(--head)}
+  /* cards */
+  .card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:0 10px 10px 0; padding:22px 24px; margin-bottom:26px; box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .card h2{font-size:1.32rem; margin:0 0 2px; color:var(--head)}
+  .en{font-size:.9rem; color:var(--muted); font-weight:400}
+  .pill{display:inline-block; font-size:.72rem; background:var(--panel2); color:var(--blue); border:1px solid #2b3a5e; padding:2px 10px; border-radius:20px; margin-top:8px; letter-spacing:.03em}
+  .field{margin-top:15px}
+  .field .lab{font-family:Georgia,"Noto Serif SC",serif; font-weight:700; color:var(--amber); font-size:.9rem; letter-spacing:.02em; display:block; margin-bottom:3px}
+  .xref{background:rgba(240,173,90,.07); border:1px dashed #6a5326; border-radius:8px; padding:11px 15px; font-size:.93rem}
+  .xref .lab{color:var(--amber)}
+  .xref ul{margin:9px 0 6px; padding-left:20px}
+  .xref li{margin:5px 0}
+  .punch{border-top:1px dashed var(--line); margin-top:16px; padding-top:13px}
+  .punch .one{font-weight:600; color:var(--head)}
+  .punch .q{font-size:.93rem; color:var(--muted); margin-top:5px}
+  .punch .q b{color:var(--amber); font-style:normal}
+  strong{color:var(--head)}
+  /* self-contained math (no MathJax dependency for light formulas) */
+  var{font-family:Georgia,"Noto Serif SC",serif; font-style:italic; color:#eaeefb}
+  .eq{text-align:center; font-family:Georgia,"Noto Serif SC",serif; font-size:1.35rem; color:var(--head); margin:16px 0}
+  .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .15em}
+  .frac .fnum{display:block; padding:0 7px; border-bottom:1.6px solid var(--ink); line-height:1.4}
+  .frac .fden{display:block; padding:0 7px; line-height:1.4}
+  .eq .zero{font-weight:700; color:var(--blue)}
+  .gloss{font-size:.9rem; color:#c3cbe0; background:var(--panel2); border-radius:8px; padding:10px 14px; margin:2px 0 12px}
+  .nowrap{white-space:nowrap}
+  /* figures */
+  figure{margin:16px 0 4px; text-align:center}
+  figcaption{font-size:.82rem; color:var(--muted); margin-top:7px}
+  svg{max-width:100%; height:auto}
+  /* deep think */
+  .deep{margin-top:42px}
+  .deep>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  details{background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px 18px; margin:11px 0}
+  summary{cursor:pointer; font-weight:600; color:var(--head); padding:12px 0; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ "; color:var(--blue)}
+  details[open] summary::before{content:"▾ "}
+  details .body{padding:2px 0 14px; font-size:.95rem; color:#c3cbe0; border-top:1px dashed var(--line)}
+  /* reading */
+  .read{margin-top:40px; background:var(--panel2); border-radius:10px; padding:20px 24px}
+  .read h2{font-size:1.15rem; margin:.2em 0 .5em; color:var(--head)}
+  .read ul{margin:0; padding-left:20px; font-size:.92rem; color:#c3cbe0}
+  .read li{margin:7px 0}
+  .read a{color:var(--blue)}
+  .read a:hover{color:var(--amber)}
+  .note{margin-top:30px; font-size:.8rem; color:#5b6480; text-align:center}
+  .punch details.q{margin-top:5px}
+  .punch details.q summary{cursor:pointer;list-style:none}
+  .punch details.q summary::-webkit-details-marker{display:none}
+  .punch details.q summary::before{content:"▸ ";color:var(--amber)}
+  .punch details.q[open] summary::before{content:"▾ "}
+  .punch details.q summary b{color:var(--amber);font-style:normal}
+  .punch .qa{color:#c3cbe0;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  /* crossovers & takeaways (2026-10-17) */
+  .cx,.tk{margin-top:42px}
+  .cx>h2,.tk>h2{font-size:1.4rem; color:var(--head); border-bottom:1px solid var(--line); padding-bottom:8px}
+  .crossx{border:1px solid rgba(240,173,90,.32); border-radius:12px; padding:4px 22px; background:rgba(240,173,90,.05)}
+  .crossx ul{list-style:none; margin:0; padding:0}
+  .crossx li{margin:14px 0; font-size:.95rem; color:#c3cbe0}
+  .crossx b{color:var(--amber)}
+  .takeaways{counter-reset:tk; list-style:none; margin:0; padding:0; border:1px solid rgba(91,155,255,.3); border-radius:12px; background:rgba(91,155,255,.04)}
+  .takeaways li{counter-increment:tk; position:relative; margin:0; padding:11px 18px 11px 52px; border-top:1px solid rgba(91,155,255,.12); font-size:.95rem; line-height:1.75}
+  .takeaways li:first-child{border-top:none}
+  .takeaways li::before{content:counter(tk,decimal-leading-zero); position:absolute; left:18px; top:12px; font-family:"SF Mono",Menlo,monospace; font-size:.78rem; color:var(--blue)}
+  sup,sub{font-size:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">物理 · Physics</div>
+<h1>Nuclear Physics, Stellar Engines &amp; Controlled Fusion</h1>
+<div class="meta">Day 41 · 2026 · Phase J Filling In the Classical Pillars</div>
+<div class="tagline">Cubic meter for cubic meter, the Sun's core puts out less heat than a fermenting compost heap.</div>
+</header>
+<div class="intro">
+The carbon in your body, the iron in your blood, the gold in a ring — none of it was made on Earth. All of it was <b>forged</b> inside stars, or in the instant a star died. The forging follows a single curve: how tightly each proton and neutron is bound inside a nucleus. From that curve you can read why the Sun can burn steadily for ten billion years, where gold comes from, and why seventy years of effort have not yet put that fire in a bottle. The counterintuitive part: stars shine <b>not because they are hot enough, but because quantum mechanics lets particles walk through walls</b>.
+</div>
+<!-- Card 1 -->
+<div class="card">
+<h2>The Binding-Energy Curve: Why Iron Is the End of the Line</h2>
+<span class="pill">Nuclear physics · 1935 Weizsäcker's liquid-drop model</span>
+<div class="field"><span class="lab">Intuition</span>
+  A nucleus is packed with positively charged protons that ought to fly apart. What holds them is the <strong>strong nuclear force</strong>: enormously strong, but with very short arms. It reaches only the immediate neighbors and fades fast beyond about 1 femtometer (10<sup>−15</sup> m, the size of a nucleus itself). Electric repulsion has long arms: every proton pushes on every other proton in the nucleus. So small nuclei get tighter the more they huddle; once a nucleus is big, the strong force can't reach across it, but the repulsion still adds up in full, and the nucleus gets looser.</div>
+<div class="field"><span class="lab">Mechanism</span>
+  The energy it takes to pull a nucleus apart into separate protons and neutrons is its <strong>binding energy</strong>, and it shows up directly as missing mass:
+  <div class="eq"><var>B</var> = (<var>Z</var><var>m</var><sub>p</sub> + <var>N</var><var>m</var><sub>n</sub> − <var>M</var>) <var>c</var><sup>2</sup></div>
+<div class="gloss"><var>Z</var> is the number of protons, <var>N</var> the number of neutrons, <var>m</var><sub>p</sub> and <var>m</var><sub>n</sub> the masses of a single proton and neutron, <var>M</var> the mass of the assembled nucleus, and <var>c</var> the speed of light. The bracket is "weight of the parts minus weight of the product": the assembled nucleus is <strong>lighter than its parts</strong>, and the missing mass is the energy released when they snapped together. Helium-4 is about 0.7% lighter than two protons plus two neutrons.</div>
+  Divide <var>B</var> by the number of nucleons (protons plus neutrons) and plot it: the curve shoots up from hydrogen, spikes at helium-4, peaks near iron and nickel (about 8.8 MeV per nucleon — MeV is a million electron-volts), then slides gently down to uranium. <strong>Moving toward the summit releases energy</strong>: light nuclei merging (fusion) climb from the left, heavy nuclei splitting (fission) climb from the right.</div>
+<figure>
+<svg viewBox="0 0 620 330" role="img" aria-label="Binding energy per nucleon versus mass number, peaking near iron and nickel">
+<defs>
+<marker id="af1" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><path d="M0,0 L12,4.5 L0,9 Z" fill="#f0ad5a"/></marker>
+<marker id="af2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto"><path d="M0,0 L12,4.5 L0,9 Z" fill="#8fb4ff"/></marker>
+</defs>
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<line x1="60" y1="270" x2="590" y2="270" stroke="#96a0ba" stroke-width="1.5"/><polygon points="600,270 588,264 588,276" fill="#96a0ba"/>
+<line x1="60" y1="270" x2="60" y2="40" stroke="#96a0ba" stroke-width="1.5"/><polygon points="60,30 54,42 66,42" fill="#96a0ba"/>
+<g fill="#96a0ba" font-size="10.5" text-anchor="end"><text x="54" y="274">0</text><text x="54" y="178">4</text><text x="54" y="82">8</text></g>
+<g stroke="#26314c" stroke-width="1"><line x1="61" y1="174" x2="590" y2="174"/><line x1="61" y1="78" x2="590" y2="78"/></g>
+<g fill="#96a0ba" font-size="10.5" text-anchor="middle"><text x="60" y="288">0</text><text x="170" y="288">50</text><text x="280" y="288">100</text><text x="390" y="288">150</text><text x="500" y="288">200</text></g>
+<text x="600" y="36" fill="#96a0ba" font-size="11.5" text-anchor="end">Binding energy per nucleon (MeV)</text>
+<text x="590" y="312" fill="#96a0ba" font-size="11.5" text-anchor="end">Mass number A (protons + neutrons)</text>
+<path d="M62,270 L64,243 L67,208 L69,100 L73,142 L86,86 L95,78 L105,74 L130,68 L183,59 L210,59 L250,61 L324,66 L380,70 L440,74 L518,81 L577,88 L584,88" fill="none" stroke="#5b9bff" stroke-width="2.6"/>
+<g fill="#dbe1f0"><circle cx="64" cy="243" r="3.5"/><circle cx="69" cy="100" r="4"/><circle cx="183" cy="59" r="5" fill="#f0ad5a"/><circle cx="577" cy="88" r="4"/></g>
+<text x="70" y="248" fill="#dbe1f0" font-size="11.5">deuterium</text>
+<text x="76" y="112" fill="#dbe1f0" font-size="11.5">helium-4</text>
+<text x="183" y="46" fill="#f0ad5a" font-size="12" font-weight="700" text-anchor="middle">iron-56 / nickel-62: the summit</text>
+<text x="577" y="106" fill="#dbe1f0" font-size="11.5" text-anchor="end">uranium-235</text>
+<line x1="90" y1="205" x2="160" y2="125" stroke="#f0ad5a" stroke-width="2.2" marker-end="url(#af1)"/>
+<text x="140" y="214" fill="#f0ad5a" font-weight="700">Fusion: light nuclei merge</text>
+<text x="140" y="230" fill="#f2d9b0" font-size="11">(stars, H-bombs, fusion reactors)</text>
+<line x1="560" y1="135" x2="350" y2="112" stroke="#8fb4ff" stroke-width="2.2" marker-end="url(#af2)"/>
+<text x="455" y="160" fill="#8fb4ff" font-weight="700" text-anchor="middle">Fission: heavy nuclei split</text>
+<text x="455" y="176" fill="#bcd2ff" font-size="11" text-anchor="middle">(power plants, atomic bombs)</text>
+</g></svg>
+<figcaption>Moving toward the summit releases energy. Nuclei near iron and nickel are the tightest; going either way costs energy.</figcaption>
+</figure>
+<div class="field"><span class="lab">The counterintuitive part</span>
+  Strictly speaking, the highest binding energy per nucleon belongs to nickel-62, with iron-56 a hair lower; but once you account for the proton being slightly lighter than the neutron, iron-56 is the nucleus with the lowest mass per nucleon. Both statements point to the same summit: <strong>beyond it, neither merging nor splitting yields any more energy</strong>. That is why a star goes out when it has burned to iron — iron is not fuel, it is ash.</div>
+<div class="field xref"><span class="lab">Cross-disciplinary reading · Energy / AI</span>
+<ul>
+<li><strong>A factor of millions</strong>: burning coal rearranges electrons between atoms and releases a few electron-volts per reaction; one uranium fission releases about 200 million. Fully fissioning 1 kg of uranium-235 gives about 8×10<sup>13</sup> joules, roughly three thousand tonnes of coal. The gap between chemical and nuclear energy is the gap between the scale of electron orbits and the scale of the nuclear force.</li>
+<li><strong>AI data centers turn to nuclear</strong>: in September 2024 Microsoft signed a 20-year power purchase agreement with Constellation to restart Three Mile Island Unit 1 for its data centers; in October Google signed a deal to buy power from Kairos Power's small modular reactors. At the end of the compute curve, you run into this curve.</li>
+</ul></div>
+<div class="punch">
+<div class="one">In one line: nuclei get tighter the closer they are to iron, and energy is the bit of mass that falls off on the way there.</div>
+<details class="q"><summary><b>Think:</b> Why is helium-4 such a pronounced spike on the curve?</summary><div class="qa">Two protons and two neutrons exactly fill the lowest energy levels in pairs, like a closed shell, which makes it exceptionally stable. That is why heavy nuclei often spit out a whole helium-4 when they decay (alpha decay), and why helium is what stars make when they burn hydrogen.</div></details>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="card">
+<h2>Stellar Engines: Burning Slowly by Tunneling</h2>
+<span class="pill">Stellar physics · 1928 Gamow / 1939 Bethe</span>
+<div class="field"><span class="lab">Intuition</span>
+  For two protons to fuse, they must get close enough for the strong force to grab them, but electric repulsion throws up a wall before that. By classical physics, at the Sun's core temperature of about 15 million degrees, the average proton carries only about a four-hundredth of the energy needed to climb over: the Sun <strong>should not shine at all</strong>. Quantum mechanics comes to the rescue. A particle is a wave, and a wave can seep into a wall and leak out the other side. This is <strong>quantum tunneling</strong>. The higher and thicker the wall, the exponentially smaller the chance — but never zero.</div>
+<div class="field"><span class="lab">Mechanism</span>
+  In 1928 Gamow used tunneling to explain alpha decay; the next year the idea was applied to stars. The probability of getting through is roughly
+  <div class="eq"><var>P</var> ≈ e<sup>−√(<var>E</var><sub>G</sub> / <var>E</var>)</sup></div>
+<div class="gloss">e is about 2.718, and e raised to a large negative power means "exponentially small". <var>E</var> is the energy of the two colliding protons; <var>E</var><sub>G</sub> is the <strong>Gamow energy</strong>, set by the charges involved — about 490,000 electron-volts for two protons. A proton's typical thermal energy in the core is only about 1.3 thousand electron-volts, so the ratio under the square root is in the hundreds and <var>P</var> is astonishingly small.</div>
+  The fusion that actually happens comes from a small group of protons several times faster than average yet not so rare as to be absent — they sit in an energy window called the <strong>Gamow peak</strong>. An even slower step follows: once two protons meet, one of them must turn into a neutron via the weak interaction to form deuterium, and that almost never happens. A given proton in the core waits on average about ten billion years for its turn. In 1939 Bethe worked out the full chain that turns hydrogen into helium, later winning the Nobel Prize for it.</div>
+<figure>
+<svg viewBox="0 0 620 290" role="img" aria-label="Coulomb barrier and quantum tunneling: the proton's energy is far below the top of the barrier, yet it can still get through">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<line x1="60" y1="200" x2="590" y2="200" stroke="#96a0ba" stroke-width="1.5"/><polygon points="600,200 588,194 588,206" fill="#96a0ba"/>
+<line x1="60" y1="270" x2="60" y2="40" stroke="#96a0ba" stroke-width="1.5"/><polygon points="60,30 54,42 66,42" fill="#96a0ba"/>
+<text x="70" y="36" fill="#96a0ba" font-size="11.5">Potential energy</text>
+<text x="590" y="222" fill="#96a0ba" font-size="11.5" text-anchor="end">Distance between protons →</text>
+<path d="M62,255 L120,255 L120,58 C150,110 200,150 300,170 C380,182 480,190 585,194" fill="none" stroke="#5b9bff" stroke-width="2.6"/>
+<rect x="62" y="230" width="58" height="25" fill="#f0ad5a" fill-opacity=".14"/>
+<text x="91" y="247" fill="#f0ad5a" font-size="9.5" text-anchor="middle">strong force</text>
+<text x="128" y="56" fill="#bcd2ff" font-size="11.5">Coulomb barrier (electric repulsion)</text>
+<line x1="120" y1="176" x2="585" y2="176" stroke="#f0ad5a" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="585" y="160" fill="#f0ad5a" font-size="11.5" text-anchor="end">Proton's energy (far below the top)</text>
+<line x1="350" y1="176" x2="350" y2="200" stroke="#96a0ba" stroke-width="1"/>
+<text x="350" y="240" fill="#96a0ba" font-size="11" text-anchor="middle">Classically: bounces back here</text>
+<line x1="350" y1="200" x2="350" y2="228" stroke="#96a0ba" stroke-width="1" stroke-dasharray="2 2"/>
+<path d="M125,176 Q235,166 345,176" fill="none" stroke="#f0ad5a" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="225" y="192" fill="#f2d9b0" font-size="11.5" text-anchor="middle" font-weight="700">Quantum: tunnels through, rarely</text>
+<g fill="none" stroke="#f0ad5a" stroke-width="1.6"><path d="M400,176 q6,-7 12,0 t12,0 t12,0 t12,0"/><path d="M68,232 q4,-7 8,0 t8,0 t8,0 t8,0 t8,0"/></g>
+</g></svg>
+<figcaption>Schematic. The proton's wave decays exponentially inside the wall, leaving a little amplitude on the far side.</figcaption>
+</figure>
+<div class="field"><span class="lab">The counterintuitive part</span>
+  The Sun's fuel is much like a hydrogen bomb's, yet its core gives off only about 276 watts per cubic meter — <strong>less than a fermenting compost heap</strong>, and far less per unit volume than your own body. The Sun is dazzling only because it is absurdly big. That slowness is a precondition for life: massive stars burn fast and live only a few million years. The Sun also has a built-in thermostat: burn too hot and the core expands, thins and cools, slowing the reactions; burn too weakly and gravity squeezes the core, heating it and speeding them back up.</div>
+<div class="field xref"><span class="lab">Cross-disciplinary reading · Biology / Engineering</span>
+<ul>
+<li><strong>Enzymes tunnel too</strong>: from the late 1980s Judith Klinman and others measured isotope effects in some enzymes that were far too large to explain by "climbing over" an energy barrier — the hydrogen atoms tunnel through, and vibrations of the enzyme's scaffold pull the two sides closer, thinning the wall.</li>
+<li><strong>Seeing atoms by tunneling</strong>: in 1981 Binnig and Rohrer invented the scanning tunneling microscope. Move the tip one atom's width farther from the surface and the tunneling current drops about tenfold, so the tip can "feel" individual atoms; they shared the 1986 Nobel Prize. The flash memory in your phone also writes data by tunneling electrons through a thin insulating layer.</li>
+</ul></div>
+<div class="punch">
+<div class="one">In one line: stars shine not because they are hot enough, but because quantum mechanics leaves the door slightly ajar.</div>
+<details class="q"><summary><b>Think:</b> If the weak interaction were much stronger, so that two colliding protons readily became deuterium, what would happen to the Sun?</summary><div class="qa">Hydrogen would burn extremely fast; the Sun might exhaust its fuel in far less than geological time, or be less stable. Life on Earth needed billions of years of slow fire, so here the weakness of the weak interaction is a blessing.</div></details>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="card">
+<h2>Forging the Heavy Elements: Supernovae and Neutron-Star Mergers</h2>
+<span class="pill">Nucleosynthesis · 1957 B²FH / 2017 GW170817</span>
+<div class="field"><span class="lab">Intuition</span>
+  A star is like a stack of furnaces: hydrogen burns to helium, helium to carbon and oxygen, further up to silicon, until a ball of iron collects at the core. Iron is the summit; burning any further costs energy, and the furnace goes out. So where do gold, platinum and uranium come from? Not from burning, but from <strong>stuffing neutrons into nuclei</strong>. A neutron has no charge, so there is no electric wall — it can walk straight in.</div>
+<div class="field"><span class="lab">Mechanism</span>
+  A nucleus swallows a neutron and gets heavier; when it holds too many neutrons, one of them undergoes <strong>beta decay</strong> (a neutron turns into a proton, emitting an electron and an antineutrino), the atomic number goes up by one, and the nucleus becomes the next element:
+  <div class="eq">neutron capture: <var>A</var> → <var>A</var>+1 &emsp; beta decay: <var>Z</var> → <var>Z</var>+1</div>
+<div class="gloss"><var>A</var> is the mass number (total nucleons), <var>Z</var> the atomic number (number of protons, which decides the element). If neutrons arrive slowly, the nucleus has time to decay and climbs step by step along the stable nuclei — the <strong>s-process</strong> (slow), at work in aging red giants. If neutrons pour in like a downpour, nuclei fill up with neutrons before they can decay and only afterward decay back in a cascade — the <strong>r-process</strong> (rapid), which needs extreme neutron densities.</div>
+  The 1957 paper by Margaret and Geoffrey Burbidge, Fowler and Hoyle (known as B²FH), together with Cameron's work the same year, laid down the picture of elements forged in stars. Once a massive star's iron core exceeds about 1.4 solar masses, electron pressure can no longer hold it up; in under a second the core collapses into a neutron star and the outer layers rebound and blow off — a <strong>core-collapse supernova</strong>. For SN 1987A, in the Large Magellanic Cloud, underground detectors caught about two dozen neutrinos, confirming the picture.</div>
+<div class="field"><span class="lab">The counterintuitive part</span>
+  People once thought gold came mainly from supernovae, but simulations have long struggled to make enough r-process elements there. On 17 August 2017, LIGO and Virgo detected gravitational waves from two merging neutron stars (GW170817); telescopes then saw a "kilonova" that reddened rapidly, its spectrum showing heavy elements being made in bulk, and in 2019 strontium was identified in it. Neutron-star mergers became the leading source of r-process elements, but whether they are the <strong>only</strong> source is still debated.</div>
+<div class="field xref"><span class="lab">Cross-disciplinary reading · Geology</span>
+<ul>
+<li><strong>Dating the Earth with stardust</strong>: uranium is an r-process product, and it decays into lead at a fixed rate. In 1956 Clair Patterson measured lead isotopes in meteorites and put the Earth's age at about 4.55 billion years, a figure that has barely changed since.</li>
+<li><strong>Half of Earth's inner heat is stardust</strong>: in 2011 Japan's KamLAND experiment measured "geoneutrinos" coming from inside the Earth and estimated that uranium and thorium decay supply about 20 terawatts, roughly half of the heat the planet radiates away. Part of what drives plate tectonics is ancient stardust.</li>
+</ul></div>
+<div class="punch">
+<div class="one">In one line: elements up to iron are burned in stars; elements beyond iron are stuffed full of neutrons.</div>
+<details class="q"><summary><b>Think:</b> Why is gold so much rarer in the universe than iron?</summary><div class="qa">Iron is the normal endpoint every massive star burns to, so a lot of it is made; gold needs rare, extreme events (such as neutron-star mergers) that cram in huge numbers of neutrons at once. Its rarity directly reflects how rare the conditions for forging it are.</div></details>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="card">
+<h2>Controlled Fusion: Putting the Sun in a Bottle</h2>
+<span class="pill">Fusion energy · 1955 Lawson / 2022 NIF ignition</span>
+<div class="field"><span class="lab">Intuition</span>
+  We can't build the Sun's gravity on Earth, so we can't burn slowly by sheer bulk. We go the other way: pick the easiest fuel (deuterium and tritium, two heavy forms of hydrogen), heat it to about 100 million degrees — several times hotter than the Sun's core — and find a way to <strong>hold</strong> it long enough. There are two ways to hold it: suspend the charged plasma in a vacuum with strong magnetic fields (<strong>magnetic confinement</strong> — the doughnut-shaped tokamak, the twisted stellarator), or slam a fuel pellet from all sides with lasers in a few billionths of a second (<strong>inertial confinement</strong>), so that it burns before its own inertia lets it fly apart.</div>
+<div class="field"><span class="lab">Mechanism</span>
+  In 1955 the British engineer John Lawson set the bar for "is it worth it", today usually written as the <strong>triple-product criterion</strong>:
+  <div class="eq"><var>n</var> · <var>T</var> · <var>τ</var><sub>E</sub> ≳ 3×10<sup>21</sup> keV·s/m³</div>
+<div class="gloss"><var>n</var> is the number of fuel particles per cubic meter (density); <var>T</var> is temperature in keV (thousand electron-volts; 1 keV is about 11.6 million degrees); <var>τ</var><sub>E</sub> (read "tau") is the <strong>energy confinement time</strong> — how long the plasma keeps its heat once you stop heating it. ≳ reads "greater than or about equal to". When the product clears the bar, the heat from fusion is enough to keep the fuel hot by itself: <strong>ignition</strong>. Magnetic confinement goes "thin and long", inertial confinement goes "dense and brief".</div>
+  The scorecard is the gain <var>Q</var> = fusion energy out ÷ energy put in. The National Ignition Facility (NIF) at Lawrence Livermore National Laboratory uses 192 laser beams: in December 2022 it delivered 2.05 MJ and got 3.15 MJ back, <var>Q</var> ≈ 1.5 — the first time fusion released more energy than was put onto the target; in April 2025 it got 8.6 MJ, <var>Q</var> ≈ 4.1.</div>
+<figure>
+<svg viewBox="0 0 620 250" role="img" aria-label="NIF energy ledger: target gain above 1, but roughly 300 MJ drawn from the grid, far more than the fusion output">
+<g font-family="-apple-system,'Noto Sans SC',sans-serif" font-size="12.5">
+<text x="20" y="28" fill="#dbe1f0" font-weight="700">One ruler for all (linear scale, megajoules MJ)</text>
+<text x="160" y="64" fill="#dbe1f0" text-anchor="end">Grid → lasers</text>
+<rect x="170" y="50" width="420" height="20" fill="#5b9bff" fill-opacity=".75"/>
+<text x="580" y="65" fill="#0a0e1a" font-weight="700" text-anchor="end">≈ 300 (2022, order of magnitude)</text>
+<text x="160" y="104" fill="#dbe1f0" text-anchor="end">Laser on target</text>
+<rect x="170" y="90" width="3" height="20" fill="#8fb4ff"/>
+<text x="182" y="105" fill="#bcd2ff">≈ 2</text>
+<text x="160" y="144" fill="#dbe1f0" text-anchor="end">Fusion out · 2022</text>
+<rect x="170" y="130" width="4.4" height="20" fill="#f0ad5a"/>
+<text x="183" y="145" fill="#f2d9b0">3.15 (Q ≈ 1.5)</text>
+<text x="160" y="184" fill="#dbe1f0" text-anchor="end">Fusion out · 2025</text>
+<rect x="170" y="170" width="12" height="20" fill="#f0ad5a"/>
+<text x="190" y="185" fill="#f2d9b0">8.6 (Q ≈ 4.1)</text>
+<line x1="170" y1="44" x2="170" y2="200" stroke="#96a0ba" stroke-width="1"/>
+<text x="310" y="226" fill="#f0ad5a" text-anchor="middle" font-weight="700">Target gain is above 1; whole-plant gain is still ~two orders of magnitude short</text>
+</g></svg>
+<figcaption>Schematic. The grid input is the publicly stated order of magnitude for the 2022 shot; generating electricity would also lose more than half the heat in conversion.</figcaption>
+</figure>
+<div class="field"><span class="lab">The counterintuitive part</span>
+  Between "ignition achieved" and "makes electricity" lie two orders of magnitude. NIF's <var>Q</var> counts only the laser light that hits the target; charging the lasers for those ~2 MJ draws about 300 MJ from the grid, because its flashlamp-pumped lasers are less than 1% efficient. A power plant is judged by <strong>engineering gain</strong> (electricity out ÷ electricity consumed by the whole plant), and it must also fire several shots a second, make pellets cheaply, and breed its own tritium. On the magnetic side, the record is Q ≈ 0.67 at Europe's JET in 1997; before retiring in 2023, JET released 69 MJ over about 5 seconds; ITER's deuterium–tritium operation has slipped to around 2039. The physics threshold has been crossed; the engineering climb has just begun.</div>
+<div class="field xref"><span class="lab">Cross-disciplinary reading · AI / Business</span>
+<ul>
+<li><strong>Reinforcement learning steers plasma</strong>: in 2022 DeepMind and EPFL in Switzerland reported in <i>Nature</i> a controller trained by reinforcement learning that directly drove the 19 magnetic coils of the TCV tokamak, sculpting the plasma into a range of shapes and even holding two plasma blobs at once.</li>
+<li><strong>Calibrate hype with dates</strong>: in 2023 the fusion startup Helion signed a deal with Microsoft promising 50 MW of power starting in 2028. That is a testable promise: when the time comes, read the meter, not the press release.</li>
+</ul></div>
+<div class="punch">
+<div class="one">In one line: ignition proved the physics works; the ledger decides whether it becomes energy.</div>
+<details class="q"><summary><b>Think:</b> Could a fusion reactor "melt down" the way a fission plant can?</summary><div class="qa">Not in that way. A fusion reactor holds only a few grams of fuel at any moment; if confinement fails, the plasma cools and goes out, and there is no chain reaction to run away. It is not free of radioactivity, though: tritium is radioactive, and fast neutrons "activate" the reactor walls, leaving radioactive waste — just far shorter-lived.</div></details>
+</div>
+</div>
+<div class="cx">
+<h2>Crossovers</h2>
+<div class="crossx"><ul>
+<li><b>Psychology · The planning fallacy</b>: in 1979 Kahneman and Tversky showed that people planning from the "inside view" systematically underestimate how long things take. "Fusion is always thirty years away" is a big-science specimen of it. The difference: fusion has an external yardstick in the Lawson criterion, so each delay can be audited item by item.</li>
+<li><b>Complexity science · Daisyworld</b>: in 1983 Watson and Lovelock used a toy planet with only black and white daisies to show how life could hold a planet's temperature in a comfortable band through negative feedback. The Sun's thermostat has the same structure: drift away and you get pulled back. The difference: Daisyworld is a thought experiment, while the Sun's feedback is guaranteed by the gas laws.</li>
+<li><b>Evolution · Energy and complexity</b>: in 2010 Nick Lane and William Martin argued in <i>Nature</i> that eukaryotic cells could grow complex genomes because mitochondria raised the energy available per gene by orders of magnitude. As with the binding-energy curve, an energy threshold limits how complex a structure can be built; the difference is that cells crossed theirs through evolution, while the nucleus's is fixed by physics.</li>
+<li><b>Eastern philosophy · The fire passes on</b>: the <i>Zhuangzi</i> says, "The fingers are exhausted in feeding the firewood, but the fire passes on, and no one knows where it ends." Generation after generation of stars burns itself out and casts its forged elements into space, where the next stars and planets burn and take shape with them. Alike in "the form continues while the carrier changes"; unlike in that Zhuangzi speaks of an attitude toward life, while the elements are matter actually moving house.</li>
+</ul></div>
+</div>
+<div class="tk">
+<h2>Ten takeaways</h2>
+<ol class="takeaways">
+<li>The strong nuclear force is enormously strong but reaches only neighbors within about 1 femtometer, while electric repulsion acts between all protons, so large nuclei become looser.</li>
+<li>A nucleus is lighter than its separated protons and neutrons; the missing mass times the speed of light squared is its binding energy.</li>
+<li>Binding energy per nucleon peaks near iron and nickel, and both light-nucleus fusion and heavy-nucleus fission release energy by moving toward that summit.</li>
+<li>A star goes out when it has burned to iron, because beyond iron neither fusion nor fission releases energy: iron is stellar ash.</li>
+<li>The Sun's core is far too cool for protons to climb over the electric repulsion barrier; its fusion relies on quantum tunneling.</li>
+<li>The first step of proton fusion requires the weak interaction to turn a proton into a neutron, which is so slow that the Sun can burn steadily for about ten billion years.</li>
+<li>The Sun's core produces only about 276 watts per cubic meter, less than a fermenting compost heap; the Sun is dazzling only because it is enormous.</li>
+<li>Elements heavier than iron are built by neutron capture plus beta decay: the slow s-process in red giants, the rapid r-process at extreme neutron densities.</li>
+<li>The kilonova from the 2017 neutron-star merger GW170817 confirmed that neutron-star mergers are a major source of r-process heavy elements.</li>
+<li>NIF has made fusion release more energy than the laser light on the target, but whole-plant net electricity is still about two orders of magnitude away.</li>
+</ol>
+</div>
+<div class="deep">
+<h2>Going deeper</h2>
+<details><summary>If fusion past iron releases no energy, how does a supernova get so much energy out of an iron core?</summary>
+<div class="body">A supernova's energy comes not from nuclear reactions but from <strong>gravity</strong>. The iron core collapses into a neutron star some ten-odd kilometers across, releasing about 10<sup>46</sup> joules of gravitational potential energy — a hundred times more than the Sun emits over ten billion years. About 99% of it is carried off by neutrinos; only about 1% drives the explosion of the outer layers, and visible light is less still. Nuclear physics decides when the collapse happens; gravity decides how violent it is.</div></details>
+<details><summary>What was "cold fusion" in 1989?</summary>
+<div class="body">In 1989 Fleischmann and Pons announced excess heat while electrolyzing heavy water at room temperature, suggesting fusion inside their palladium electrodes. Labs everywhere rushed to repeat it, and most could not; more decisively, that much fusion should have come with neutrons and gamma rays intense enough to harm the experimenters, and they were not there. It is a classic lesson in reproducibility and in the rule that the energy ledger must balance: the Coulomb barrier does not vanish because you changed the electrode material.</div></details>
+<details><summary>Are we already "using" fusion energy?</summary>
+<div class="body">Yes — from 150 million kilometers away. Solar panels, wind, hydropower, even fossil fuels (sunlight stored by ancient plants) are, at bottom, fusion energy from the Sun's core. Controlled fusion aims to bring that distant reactor up close, and the difficulty is precisely that we have no Sun-sized gravity to do the confining for free.</div></details>
+</div>
+<div class="read">
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Nuclear_binding_energy">Wikipedia: Nuclear binding energy</a> — the binding-energy curve, the liquid-drop model, and nickel-62 vs iron-56</li>
+<li><a href="https://en.wikipedia.org/wiki/Gamow_factor">Wikipedia: Gamow factor</a> — the Gamow peak and tunneling in stars</li>
+<li><a href="https://doi.org/10.1103/RevModPhys.29.547">Burbidge, Burbidge, Fowler, Hoyle (1957): Synthesis of the Elements in Stars</a> — the original B²FH paper</li>
+<li><a href="https://en.wikipedia.org/wiki/GW170817">Wikipedia: GW170817</a> — the neutron-star merger, the kilonova and heavy elements</li>
+<li><a href="https://en.wikipedia.org/wiki/Lawson_criterion">Wikipedia: Lawson criterion</a> — the triple product and progress across devices</li>
+<li><a href="https://lasers.llnl.gov/">LLNL: National Ignition Facility</a> — official site and record of the ignition experiments</li>
+<li><a href="https://doi.org/10.1038/s41586-021-04301-9">Degrave et al. (2022): Magnetic control of tokamak plasmas through deep reinforcement learning</a> — the <i>Nature</i> paper</li>
+</ul>
+</div>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/lightbox.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body>
+</html>
